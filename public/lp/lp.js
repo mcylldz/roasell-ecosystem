@@ -139,13 +139,13 @@
       var lead = { name: name, phone: phone, budget: budget };
 
       goal('lp_form'); goal(PAGE + '_form');
-      fb('Lead', { content_name: PAGE, value: 0, currency: 'USD' });
+      fb('Lead', { content_name: PAGE });
       // 1.001 $ ve üzeri bütçe → nitelikli lead (randevu alsın almasın, takvim açılmadan önce atılır).
       // Meta'da bu özel olaydan "Nitelikli Lead" özel dönüşümü oluşturulur.
       if (qualified) {
         goal('lp_nitelikli');
         if (window.fbq) try {
-          window.fbq('trackCustom', 'NitelikliLead', { content_name: PAGE, budget: budget },
+          window.fbq('trackCustom', 'NitelikliLead', { content_name: PAGE },
             { eventID: 'nl-' + Date.now() + '-' + Math.random().toString(16).slice(2) });
         } catch (_) {}
       }
