@@ -140,6 +140,15 @@
 
       goal('lp_form'); goal(PAGE + '_form');
       fb('Lead', { content_name: PAGE, value: 0, currency: 'USD' });
+      // 1.001 $ ve üzeri bütçe → nitelikli lead (randevu alsın almasın, takvim açılmadan önce atılır).
+      // Meta'da bu özel olaydan "Nitelikli Lead" özel dönüşümü oluşturulur.
+      if (qualified) {
+        goal('lp_nitelikli');
+        if (window.fbq) try {
+          window.fbq('trackCustom', 'NitelikliLead', { content_name: PAGE, budget: budget },
+            { eventID: 'nl-' + Date.now() + '-' + Math.random().toString(16).slice(2) });
+        } catch (_) {}
+      }
 
       post(Object.assign({}, lead, { status: qualified ? 'takvime yönlendirildi' : 'aranacak' }));
 

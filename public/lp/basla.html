@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Roasell</title>
+<script>
+  /* roasellrandevu.com kök adresi → lpa / lpb / lpc arasında rastgele, eşit dağıtım.
+   * Ağırlığı değiştirmek için yalnızca AGIRLIK'ı düzenle (ör. kazanan için { lpa: 0, lpb: 1, lpc: 0 }).
+   * Aynı ziyaretçi tekrar gelirse aynı sayfayı görür; ağırlığı 0 yapılan sayfaya atanmışsa yeniden dağıtılır.
+   * fbclid, UTM ve diğer tüm parametreler hedef sayfaya olduğu gibi taşınır. */
+  (function () {
+    var AGIRLIK = { lpa: 1, lpb: 1, lpc: 1 };
+    var KEY = 'roasell_lp_varyant';
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (_) {}
+    if (!v) { var m = document.cookie.match(/(?:^|; )roasell_lp_varyant=([^;]+)/); if (m) v = m[1]; }
+    if (!v || !AGIRLIK[v]) {
+      var toplam = 0, k;
+      for (k in AGIRLIK) toplam += AGIRLIK[k];
+      var r = Math.random() * toplam;
+      for (k in AGIRLIK) { r -= AGIRLIK[k]; if (r < 0 && AGIRLIK[k] > 0) { v = k; break; } }
+      if (!v) v = 'lpa';
+    }
+    try { localStorage.setItem(KEY, v); } catch (_) {}
+    document.cookie = KEY + '=' + v + '; path=/; max-age=' + 60 * 60 * 24 * 90 + '; SameSite=Lax';
+    location.replace('/' + v + '/' + location.search + location.hash);
+  })();
+</script>
+</head>
+<body>
+<noscript><a href="/lpa/">Devam etmek için tıklayın</a></noscript>
+</body>
+</html>
