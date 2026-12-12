@@ -1,0 +1,199 @@
+/* roasellrandevu.com /lpa /lpb /lpc — ortak form, takvim ve video mantığı.
+ * Sayfa ayarları <body data-page="lpa" data-cal-bg="..." data-cal-text="..." data-cal-primary="...">.
+ * Akış: ad + telefon + bütçe zorunlu → her kayıt RoaSell Leads tablosuna yazılır →
+ * bütçe 1.001 $ ve üzeriyse Calendly takvimi açılır, değilse "seni arayacağız" mesajı. */
+(function () {
+  'use strict';
+  var body = document.body;
+  var PAGE = body.dataset.page || 'lp';
+  // RoaSell Leads → Kayitlar (mentorluk sayfasıyla aynı Apps Script)
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxnuHWit73LlDNLZxGem2zsiWc2US46cOjYh1OC8UCHdCN1lr44-vFqib_dlJYoL_3Vww/exec';
+  var YM_ID = 109599095;
+  var BUDGETS = ['0 – 1.000 $', '1.001 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];
+  var CAL_BASE = 'https://calendly.com/roasell/roasell-analiz-gorusmesi';
+
+  var qs = new URLSearchParams(location.search);
+  var utm = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
+    if (qs.get(k)) utm[k] = qs.get(k);
+  });
+
+  var calUrl = function (name) {
+    var p = new URLSearchParams({
+      hide_event_type_details: '1',
+      hide_gdpr_banner: '1',
+      background_color: body.dataset.calBg || 'ffffff',
+      text_color: body.dataset.calText || '111111',
+      primary_color: body.dataset.calPrimary || '3f6df6',
+      utm_source: utm.utm_source || 'roasellrandevu',
+      utm_medium: utm.utm_medium || 'lp',
+      utm_campaign: PAGE,
+      utm_content: utm.utm_content || ''
+    });
+    if (name) p.set('name', name);
+    return CAL_BASE + '?' + p.toString();
+  };
+
+  var post = function (data, beacon) {
+    var payload = JSON.stringify(Object.assign({
+      email: '', experience: '', page: PAGE,
+      ts: new Date().toISOString(), ua: navigator.userAgent
+    }, data));
+    try {
+      if (beacon && navigator.sendBeacon) {
+        navigator.sendBeacon(FORM_ENDPOINT, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+        return Promise.resolve();
+      }
+      // text/plain → Apps Script'te CORS preflight tetiklemez; no-cors yanıtı okunamaz
+      return fetch(FORM_ENDPOINT, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload
+      }).catch(function () {});
+    } catch (_) { return Promise.resolve(); }
+  };
+  var goal = function (name) { if (window.ym) try { window.ym(YM_ID, 'reachGoal', name); } catch (_) {} };
+  var fb = function (ev, params) {
+    if (window.fbq) try {
+      window.fbq('track', ev, params, { eventID: ev.toLowerCase() + '-' + Date.now() + '-' + Math.random().toString(16).slice(2) });
+    } catch (_) {}
+  };
+
+  /* Bugünün tarihi (ziyaretçinin cihazından) */
+  document.querySelectorAll('[data-bugun]').forEach(function (el) {
+    el.textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+  });
+
+  /* Müşteri videoları: kapak → tıklayınca sesli Vimeo oynatıcı */
+  document.querySelectorAll('[data-vimeo]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (a.dataset.playing) return;
+      a.dataset.playing = '1';
+      var f = document.createElement('iframe');
+      f.src = 'https://player.vimeo.com/video/' + a.dataset.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.title = a.getAttribute('aria-label') || 'Müşteri videosu';
+      f.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;border:0');
+      a.appendChild(f);
+    });
+  });
+
+  /* B: "Seni en çok nerede bıraktırdı?" seçici */
+  var tdata = window.LP_TAKILMALAR;
+  if (tdata) {
+    var tEt = document.getElementById('t-etiket'), tCo = document.getElementById('t-cozum'), tMa = document.getElementById('t-maddeler');
+    var tpl = tMa && tMa.querySelector('template');
+    var showT = function (id) {
+      var t = tdata.filter(function (x) { return x.id === id; })[0] || tdata[0];
+      document.querySelectorAll('[data-takilma]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.takilma === t.id)); });
+      tEt.textContent = t.etiket; tCo.textContent = t.cozum;
+      Array.prototype.slice.call(tMa.children).forEach(function (c) { if (c !== tpl) c.remove(); });
+      t.maddeler.forEach(function (m) {
+        var n = tpl.content.firstElementChild.cloneNode(true);
+        n.querySelector('[data-m]').textContent = m;
+        tMa.appendChild(n);
+      });
+    };
+    document.querySelectorAll('[data-takilma]').forEach(function (b) {
+      b.addEventListener('click', function () { showT(b.dataset.takilma); });
+    });
+    showT(tdata[0].id);
+  }
+
+  /* Form */
+  var phoneOk = function (v) { return v.replace(/\D/g, '').length >= 10; };
+  var pendingDrop = null, booked = false, dropSent = false;
+
+  document.querySelectorAll('form.lp-form').forEach(function (form) {
+    var card = form.closest('.lp-card');
+    var err = form.querySelector('.lp-err');
+    var btn = form.querySelector('button[type="submit"]');
+    var budget = '';
+
+    form.querySelectorAll('.bbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        budget = b.dataset.value;
+        form.querySelectorAll('.bbtn').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        err.hidden = true;
+      });
+    });
+    form.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', function () { err.hidden = true; }); });
+
+    var fail = function (text, field) {
+      err.textContent = text; err.hidden = false;
+      if (field) field.focus();
+      return false;
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.elements.name.value.trim();
+      var phone = form.elements.phone.value.trim();
+      if (name.length < 3) return fail('Lütfen adını soyadını yaz.', form.elements.name);
+      if (!phoneOk(phone)) return fail('Telefon numaran eksik görünüyor.', form.elements.phone);
+      if (!budget) return fail('Bir bütçe aralığı seç.', form.querySelector('.bbtn'));
+      if (btn.disabled) return;
+      btn.disabled = true;
+
+      var qualified = BUDGETS.indexOf(budget) > 0; // 1.001 $ ve üzeri
+      var lead = { name: name, phone: phone, budget: budget };
+
+      goal('lp_form'); goal(PAGE + '_form');
+      fb('Lead', { content_name: PAGE, value: 0, currency: 'USD' });
+
+      post(Object.assign({}, lead, { status: qualified ? 'takvime yönlendirildi' : 'aranacak' }));
+
+      card.querySelectorAll('[data-f="ad"]').forEach(function (el) { el.textContent = name.split(' ')[0]; });
+      card.querySelectorAll('[data-f="tel"]').forEach(function (el) { el.textContent = phone; });
+      form.hidden = true;
+      document.querySelectorAll('.lp-sticky').forEach(function (s) { s.hidden = true; });
+
+      if (qualified) {
+        pendingDrop = Object.assign({}, lead, { status: 'takvim açıldı, randevu almadı' });
+        var cal = card.querySelector('.lp-cal');
+        cal.hidden = false;
+        var mount = cal.querySelector('.lp-cal-mount');
+        var url = calUrl(name);
+        var tries = 0;
+        (function init() {
+          if (window.Calendly && window.Calendly.initInlineWidget) {
+            window.Calendly.initInlineWidget({ url: url, parentElement: mount });
+          } else if (tries++ < 100) {
+            setTimeout(init, 80);
+          } else {
+            mount.innerHTML = '<p style="padding:16px">Takvim yüklenemedi. <a href="' + url + '" target="_blank" rel="noopener">Takvimi yeni sekmede aç</a></p>';
+          }
+        })();
+        setTimeout(function () { cal.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+      } else {
+        card.querySelector('.lp-done').hidden = false;
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Takvim açıldı ama randevu alınmadan sayfadan çıkıldı → tabloya ayrıca işaretle
+  window.addEventListener('pagehide', function () {
+    if (!pendingDrop || booked || dropSent) return;
+    dropSent = true;
+    post(pendingDrop, true);
+  });
+
+  // Calendly randevu tamamlandı → tabloya satır + Meta Schedule + Yandex hedefi
+  window.addEventListener('message', function (e) {
+    var host = ''; try { host = new URL(e.origin).hostname; } catch (_) {}
+    if (!/(^|\.)calendly\.com$/.test(host)) return;
+    if (!e.data || e.data.event !== 'calendly.event_scheduled' || booked) return;
+    booked = true;
+    var p = e.data.payload || {};
+    goal('lp_randevu'); goal(PAGE + '_randevu');
+    fb('Schedule', { content_name: PAGE });
+    if (pendingDrop) {
+      post(Object.assign({}, pendingDrop, {
+        status: 'randevu alındı (Calendly)',
+        calendly: (p.invitee && p.invitee.uri) || (p.event && p.event.uri) || ''
+      }));
+    }
+    pendingDrop = null;
+  });
+})();
