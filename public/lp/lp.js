@@ -144,6 +144,8 @@
       // Meta'da bu özel olaydan "Nitelikli Lead" özel dönüşümü oluşturulur.
       if (qualified) {
         goal('lp_nitelikli');
+        // Standart olay: Meta yeni özel olayları "doğrulanmamış" sayıp engelleyebiliyor, bu engellenmez.
+        fb('SubmitApplication', { content_name: PAGE });
         if (window.fbq) try {
           window.fbq('trackCustom', 'NitelikliLead', { content_name: PAGE },
             { eventID: 'nl-' + Date.now() + '-' + Math.random().toString(16).slice(2) });
