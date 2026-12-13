@@ -217,8 +217,8 @@ fetch('/.netlify/functions/kontenjan').then(function (r) { return r.json(); }).t
   if (typeof d.kalan !== 'number') return;
   var el = document.querySelector('.topbar .kontenjan');
   el.textContent = d.kalan > 0
-    ? ' · Önümüzdeki 7 günde ' + d.kalan + ' görüşme saati kaldı'
-    : ' · Önümüzdeki 7 günün saatleri doldu, sonraki haftadan seçebilirsin';
+    ? ' · Önümüzdeki 7 günde ' + d.kalan + ' görüşme kontenjanı kaldı'
+    : ' · Önümüzdeki 7 günün kontenjanı doldu, sonraki haftadan seçebilirsin';
   el.hidden = false;
 }).catch(function () {});
 </script>
