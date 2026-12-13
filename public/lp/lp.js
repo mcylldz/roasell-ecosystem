@@ -208,10 +208,11 @@
     goal('lp_randevu'); goal(PAGE + '_randevu');
     fb('Schedule', { content_name: PAGE });
     if (pendingDrop) {
+      // beacon: Calendly kişiyi teşekkür sayfasına yönlendirirken kayıt yolda kaybolmasın
       post(Object.assign({}, pendingDrop, {
         status: 'randevu alındı (Calendly)',
         calendly: (p.invitee && p.invitee.uri) || (p.event && p.event.uri) || ''
-      }));
+      }), true);
     }
     pendingDrop = null;
   });
