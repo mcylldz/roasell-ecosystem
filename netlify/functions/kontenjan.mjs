@@ -18,7 +18,7 @@ const cevap = (govde) => new Response(JSON.stringify(govde), {
 
 const cal = async (yol, token) => {
   const r = await fetch(API + yol, { headers: { Authorization: 'Bearer ' + token } });
-  if (!r.ok) throw new Error('Calendly ' + r.status + ' ' + yol.split('?')[0]);
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (_) {} throw new Error('Calendly ' + r.status + ' ' + yol.split('?')[0] + ' ' + m); }
   return r.json();
 };
 
@@ -46,6 +46,6 @@ export default async () => {
     return cevap(govde);
   } catch (e) {
     console.error('kontenjan:', e.message);
-    return cevap({ kalan: null });
+    return cevap({ kalan: null, hata: String(e.message || e).slice(0, 160) });
   }
 };
