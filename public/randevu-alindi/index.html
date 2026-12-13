@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roasell — Randevun alındı</title>
 <meta name="robots" content="noindex">
+<title>Roasell — Görüşmen onaylandı</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,81 +37,234 @@
 <!-- End Meta Pixel base -->
 
 <style>
-  :root{--cta:#FFD23F;--ok:#22C55E;--ink:#121826;--ink2:#4A5675;--line:#E3E8F2;--bg2:#F6F8FC;--navy:#0A1124}
+  :root{
+    --navy:#0A1124; --blue:#3A66F0; --blue-soft:#EAF0FF; --cta:#FFD23F; --cta-ink:#0A1124;
+    --ink:#121826; --ink2:#4A5675; --line:#E3E8F2; --bg2:#F6F8FC; --ok:#1F9D5B;
+  }
   *{box-sizing:border-box}
   body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
   .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.2;letter-spacing:-.01em;margin:0}
+  h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.18;letter-spacing:-.01em;margin:0}
+  h2{font-size:clamp(24px,6vw,34px);font-weight:800;margin-bottom:10px}
+  h3{font-size:18px;font-weight:700}
   section{padding:56px 0}
   section.alt{background:var(--bg2)}
-  .topbar{background:#000;color:#fff;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px}
-  .topbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px}
-  .hero{background:var(--navy);color:#fff;text-align:center;padding:56px 0 64px}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.14);color:#7CF0A6;border:1px solid rgba(34,197,94,.4);border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
-  .badge i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#06210F;font-size:12px;font-weight:800}
-  .hero h1{font-size:clamp(30px,7.6vw,48px);font-weight:800;margin:20px auto 0;max-width:640px}
-  .hero p{color:#D7DDEE;font-size:18px;max-width:560px;margin:18px auto 0}
-  .steps{display:grid;gap:14px;margin-top:26px}
-  .step{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-  .step .n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--cta);color:var(--navy);display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:800}
-  .step h3{font-size:18px}
-  .step p{margin:4px 0 0;color:var(--ink2);font-size:16px}
-  h2{font-size:clamp(24px,5.6vw,32px);font-weight:800}
-  .lead{color:var(--ink2);margin:10px 0 0}
-  .video{margin:24px 0 0;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9}
-  .video video{width:100%;height:100%;display:block}
-  .checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
-  .checks li{position:relative;padding-left:36px}
-  .checks li::before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#2F5BEA;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
-  .note{border-left:4px solid var(--cta);background:#FFFBEA;border-radius:0 14px 14px 0;padding:16px 18px;margin-top:22px;color:#4A3B00;font-size:16px}
-  footer{background:var(--navy);color:#9AA6C7;text-align:center;font-size:13px;padding:28px 20px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+  .lead{font-size:18px;color:var(--ink2);margin:0 0 8px}
+  .small{font-size:13px;line-height:1.55;color:var(--ink2)}
+  mark.todo{background:#FFF3B0;color:#5A4500;padding:0 4px;border-radius:4px;font-weight:600}
+
+  /* Giriş */
+  .hero{background:var(--navy);color:#fff;text-align:center;padding:30px 0 44px}
+  .logo{height:26px;width:auto;margin:0 auto 22px}
+  .steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+  .steps span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #2A3658;color:#9AA6C7}
+  .steps span.done{border-color:#2E7D55;color:#7FE0A8}
+  .steps span.now{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+  .hero h1{font-size:clamp(30px,8vw,48px);font-weight:800}
+  .when{display:inline-block;margin:18px auto 0;padding:12px 18px;border-radius:14px;background:#121C3A;border:1px solid #2A3658;font-size:17px;color:#fff}
+  .when small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cta);font-weight:700}
+  .confirm{margin:14px 0 0;color:#C9D2EA}
+  .watchlbl{margin:28px 0 0;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cta)}
+  .hero .video{max-width:680px;margin:12px auto 0}
+  .hero .sub{max-width:620px;margin:18px auto 0;color:#D7DDEE}
+
+  /* Video */
+  .video{position:relative;aspect-ratio:16/9;margin:18px 0 0;border-radius:18px;overflow:hidden;background:#000;border:1px solid #2A3658;display:grid;place-items:center;color:#9AA6C7;font-size:15px}
+
+  /* Video çerçevesi: dönen tema renkli kenarlık + oynat düğmesi */
+  @property --vf-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .vframe{position:relative;margin:0 auto;padding:3px;border-radius:21px;background:conic-gradient(from var(--vf-a),var(--cta),var(--blue) 25%,var(--navy2) 45%,var(--cta) 60%,var(--blue) 80%,var(--cta));animation:vf-spin 5s linear infinite;box-shadow:0 0 0 1px rgba(255,210,63,.18),0 18px 60px -12px rgba(58,102,240,.55),0 0 46px -10px rgba(255,210,63,.45)}
+  .vframe .video{margin:0;border:0;border-radius:18px}
+  @keyframes vf-spin{to{--vf-a:360deg}}
+  .vplay{position:absolute;inset:3px;border-radius:18px;border:0;padding:16px;cursor:pointer;background:linear-gradient(180deg,rgba(10,17,36,0) 55%,rgba(10,17,36,.6));display:flex;align-items:flex-end;justify-content:flex-start;font:inherit;color:#fff}
+  .vplay .pill{display:inline-flex;align-items:center;gap:12px;background:rgba(10,17,36,.78);border:1px solid rgba(255,210,63,.55);border-radius:999px;padding:6px 18px 6px 6px;backdrop-filter:blur(4px);transition:transform .2s}
+  .vplay .btn{position:relative;width:52px;height:52px;border-radius:50%;background:var(--cta);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+  .vplay .btn::after{content:"";border-left:17px solid var(--cta-ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+  .vplay .btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--cta);animation:vf-pulse 1.8s ease-out infinite}
+  .vplay:hover .pill{transform:scale(1.04)}
+  .vplay .lbl{font-weight:700;font-size:15px;letter-spacing:.02em}
+  @media(max-width:480px){.vplay{padding:10px}.vplay .btn{width:42px;height:42px}.vplay .lbl{font-size:13px}}
+  @keyframes vf-pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  .vframe.oynuyor .vplay{display:none}
+  @media (prefers-reduced-motion:reduce){.vframe,.vplay .btn::before{animation:none}}
+
+  .video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+  .hero .vframe{max-width:680px;margin:12px auto 0}
+
+  /* Hazırlık adımları */
+  .todo-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+  .todo-list > li{display:grid;grid-template-columns:44px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .todo-list .n{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--cta);display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:800}
+  .todo-list p{margin:4px 0 0;color:var(--ink2);font-size:16px}
+  .qs{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:16px;display:grid;gap:10px}
+  .qs b{color:var(--ink)}
+
+  /* Not kutusu */
+  .notebox{margin-top:18px;padding:16px 18px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 12px 12px 0;font-size:15px;color:var(--ink)}
+
+  /* Öğrenciler */
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 16px;margin:20px -20px 0}
+  .stu{flex:0 0 200px;scroll-snap-align:start}
+  .stu a{position:relative;display:block;width:200px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
+  .stu img{width:100%;height:100%;object-fit:cover}
+  .stu .play{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;background:var(--cta);display:grid;place-items:center}
+  .stu .play::after{content:"";border-left:13px solid var(--cta-ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+  .stu .lbl{font-family:Poppins,sans-serif;font-weight:700;font-size:15px;margin:10px 0 2px}
+  .stu .q{font-size:14px;color:var(--ink2);margin:0}
+
+  /* Sorular (kısa video cevaplar) */
+  .qa{display:grid;gap:12px;margin-top:20px}
+  .qa .item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .qa h3{font-size:17px}
+  .qa p{margin:6px 0 0;color:var(--ink2);font-size:16px}
+  .qa .mini{margin-top:10px;aspect-ratio:16/9;border-radius:12px;background:#0A1124;display:grid;place-items:center;font-size:13px}
+
+  /* SSS */
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--blue);font-weight:800;font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--ink2)}
+
+  .resched{background:var(--navy);color:#fff;text-align:center}
+  .resched h2{color:#fff}
+  .resched p{color:#C9D2EA;max-width:560px;margin:0 auto}
+  footer{padding:28px 0 40px;background:var(--navy);color:#8E9AB8;border-top:1px solid #1E294A}
+  footer .small{color:#8E9AB8}
 </style>
 </head>
 <body data-page="randevu-alindi">
 
-<div class="topbar"><span class="dot"></span>Roasell · Keşif görüşmen planlandı</div>
-
-<header class="hero">
+<!-- 1. ONAY -->
+<section class="hero">
   <div class="wrap">
-    <span class="badge"><i>✓</i>Randevun alındı</span>
-    <h1>Harika, görüşmen takvimde. Görüşmek üzere!</h1>
-    <p>Görüşmenin tarihi, saati ve detayları e-posta adresine gönderildi.</p>
+    <img class="logo" src="https://roasellrandevu.com/assets/logo.png" alt="Roasell">
+    <div class="steps"><span class="done">✓ Başvuru</span><span class="done">✓ Randevu</span><span class="now">3 · Görüşmeye hazırlık</span></div>
+    <h1>Tebrikler, görüşmen onaylandı.</h1>
+    <p class="confirm">Görüşme saatin ve detayları e-postana gönderildi.</p>
+    <p class="watchlbl">Önemli: Görüşmeden önce bu videoyu izle</p>
+    <div class="vframe" id="vsl"><div class="video"><video src="/lpb/vsl2.mp4" poster="/lpb/vsl2-kapak.jpg" playsinline preload="metadata" aria-label="Görüşme öncesi video"></video></div><button type="button" class="vplay" aria-label="Videoyu oynat"><span class="pill"><span class="btn"></span><span class="lbl">Videoyu izle · 3 dk</span></span></button></div>
+    <p class="sub">Görüşmede ne konuşacağımızı ve görüşmeden en çok nasıl verim alacağını anlatıyor. Sonra aşağıdaki hazırlığı tamamla.</p>
   </div>
-</header>
+</section>
 
+<!-- 2. ÖNEMLİ SONRAKİ ADIMLAR -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Görüşmeye hazırlan</p>
+    <h2>Görüşmeden önce tamamlaman gereken üç şey</h2>
+    <ol class="todo-list">
+      <li><span class="n">1</span><div>
+        <h3>Sana soracağımız üç soruyu şimdiden cevapla</h3>
+        <p>Görüşmede bunları soracağız. Cevaplar kafanda netse görüşmenin tamamı senin planına ayrılır. İstersen cevaplarını telefonuna not al.</p>
+        <ol class="qs">
+          <li><b>Şimdiye kadar neler yaptın; ne iyi gitti, ne çalışmadı?</b> Video izlemek, bir eğitim almak, ürün araştırmak, bir mağaza açmak… Hiç başlamadıysan bu da bir cevap: Seni başlamaktan ne alıkoydu?</li>
+          <li><b>Kendi işinle ilgili hedeflerin neler?</b> Bir yıl sonra mağazan nerede olsun istiyorsun? Ne satıyor, günde kaç sipariş alıyor, bu iş hayatında neyi değiştirmiş?</li>
+          <li><b>Bu hedeflere ulaşmak için bugünden neler yapıyorsun?</b> Bu işe haftada kaç saat ayırıyorsun, ne kadar bütçe ayırdın, şu an hangi adımdasın? Henüz bir şey yapmıyorsan bunu da açıkça söyle; planı buna göre kuracağız.</li>
+        </ol>
+      </div></li>
+      <li><span class="n">2</span><div>
+        <h3>Kararı birlikte verdiğin kişiyi görüşmeye çağır</h3>
+        <p>Eşin, ortağın ya da ailenden biri bu kararda söz sahibiyse görüşmeye o da katılsın. Sorularını doğrudan bize sorabilir, sen de her şeyi ikinci kez anlatmak zorunda kalmazsın.</p>
+      </div></li>
+      <li><span class="n">3</span><div>
+        <h3>Görüşme saatinde ulaşılabilir ol</h3>
+        <p>Onay ve hatırlatmalar e-postana geliyor. Görüşme saatinde sessiz bir yerde ve ulaşılabilir ol.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. ÖĞRENCİLER -->
 <section class="alt">
   <div class="wrap">
-    <h2>Görüşmeye kadar 3 küçük adım</h2>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div><h3>E-postanı kontrol et</h3><p>Calendly’den gelen davet e-postasını aç ve görüşmeyi takvimine ekle. Gelen kutunda yoksa Spam ya da Promosyonlar klasörüne bak.</p></div></div>
-      <div class="step"><div class="n">2</div><div><h3>Aşağıdaki videoyu izle</h3><p>Nasıl çalıştığımızı önceden görürsen görüşmede vakit kaybetmeden senin durumuna odaklanırız.</p></div></div>
-      <div class="step"><div class="n">3</div><div><h3>Kısa bir not hazırla</h3><p>Şu an nerede olduğunu, seni en çok neyin tıkadığını ve hedefini düşün. Aklına gelen soruları yaz.</p></div></div>
+    <p class="eyebrow">Kendi ağızlarından</p>
+    <h2>Görüşmeden önce öğrencilerimizi dinle</h2>
+    <p class="lead">2025’ten bu yana öğrencilerimizin mağazalarında toplam 864.115.000 TL ciro yapıldı. Birkaçı kendi deneyimini anlatıyor:</p>
+    <div class="rail">
+      <div class="stu"><a data-vimeo="1195627606" href="https://vimeo.com/1195627606" target="_blank" rel="noopener" aria-label="Rojda Taş videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627606.jpg" alt=""><span class="play"></span></a><p class="lbl">Rojda Taş</p><p class="q">Yurt dışından, hiç bilgisi yokken başladı · “Herhangi bir sıkıntımda koçlarımdan anında dönüş alabildim.”</p></div>
+      <div class="stu"><a data-vimeo="1195627531" href="https://vimeo.com/1195627531" target="_blank" rel="noopener" aria-label="Rimtimt Ekibi videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627531.jpg" alt=""><span class="play"></span></a><p class="lbl">Rimtimt Ekibi</p><p class="q">Üç ortak, sıfırdan başladı · “Her gün canlı yayınlar oluyor; takıldığınız her konuyu oradan sorabiliyorsunuz.”</p></div>
+      <div class="stu"><a data-vimeo="1195627881" href="https://vimeo.com/1195627881" target="_blank" rel="noopener" aria-label="Talha Demirkıran videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627881.jpg" alt=""><span class="play"></span></a><p class="lbl">Talha Demirkıran</p><p class="q">Takıldığı her konuda yanında olduk · “Bir eğitim sanmıştım, bir ortaklık gibi oldu.”</p></div>
+      <div class="stu"><a data-vimeo="1195626597" href="https://vimeo.com/1195626597" target="_blank" rel="noopener" aria-label="Ahmet Ağırbaş videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195626597.jpg" alt=""><span class="play"></span></a><p class="lbl">Ahmet Ağırbaş</p><p class="q">Bir kez bırakıp yeniden başladı · “Her gün yeni şeyler öğreniyoruz. Ekip çok yardımcı oluyor.”</p></div>
+      <div class="stu"><a data-vimeo="1195627207" href="https://vimeo.com/1195627207" target="_blank" rel="noopener" aria-label="Oğuzhan Muratoğlu videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627207.jpg" alt=""><span class="play"></span></a><p class="lbl">Oğuzhan Muratoğlu</p><p class="q">Hiçbir şey bilmeden başladı · “Kısa sürede güzel sonuçlar almaya başladık.”</p></div>
+      <div class="stu"><a data-vimeo="1195627462" href="https://vimeo.com/1195627462" target="_blank" rel="noopener" aria-label="Onur Bozkurt videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627462.jpg" alt=""><span class="play"></span></a><p class="lbl">Onur Bozkurt</p><p class="q">Satış yapan markasıyla tıkanmıştı · “Reklam videosu sistematiğini kendi markama uygulayınca sonuçlar çok güzel oldu.”</p></div>
+      <div class="stu"><a data-vimeo="1195627675" href="https://vimeo.com/1195627675" target="_blank" rel="noopener" aria-label="Selin Yılmaz videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627675.jpg" alt=""><span class="play"></span></a><p class="lbl">Selin Yılmaz</p><p class="q">Ne yapacağını bilmeden başladı · “Zamanla tüm sorularıma cevap bulmaya başladım.”</p></div>
+      <div class="stu"><a data-vimeo="1195627030" href="https://vimeo.com/1195627030" target="_blank" rel="noopener" aria-label="Kerem Öcal videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627030.jpg" alt=""><span class="play"></span></a><p class="lbl">Kerem Öcal</p><p class="q">İzliyor, not alıyor ama harekete geçemiyordu · “Beni harekete geçiren ve disipline eden bir sistem oldu.”</p></div>
+      <div class="stu"><a data-vimeo="1195626896" href="https://vimeo.com/1195626896" target="_blank" rel="noopener" aria-label="Güneş Atik videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195626896.jpg" alt=""><span class="play"></span></a><p class="lbl">Güneş Atik</p><p class="q">YouTube’dan tek başına denedi, tıkandı · “Belki de 2 senelik zamanımı geri aldım.”</p></div>
+      <div class="stu"><a data-vimeo="1195627292" href="https://vimeo.com/1195627292" target="_blank" rel="noopener" aria-label="Önder Kanadli videosunu izle"><img loading="lazy" src="https://roasellrandevu.com/lp/v/1195627292.jpg" alt=""><span class="play"></span></a><p class="lbl">Önder Kanadli</p><p class="q">Mağaza kurmayı sıfırdan öğrendi · “Günlük canlı yayınlarla çok fazla şey öğrendim.”</p></div>
+    </div>
+    <p class="small">Öğrenci deneyimleri kişiseldir ve tipik sonuç olmayabilir. Rakamlar ciro rakamıdır, kâr değildir; sonuçlar kişiye, bütçeye ve emeğe göre değişir.</p>
+  </div>
+</section>
+
+<!-- 4. HER GÖRÜŞMEDE GELEN SORULAR -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Her görüşmede gelen sorular</p>
+    <h2>Aklından geçiyorsa, başkası da sordu.</h2>
+    <p class="lead">Görüşmelerde en sık duyduğumuz sorular ve kısa cevapları.</p>
+    <div class="qa">
+      <div class="item"><h3>“Hiç tecrübem yok. Yapabilir miyim?”</h3><p>Görüştüğümüz kişilerin çoğunun henüz mağazası yok. Mentörlük tam da bu yüzden iki adımlı: Önce bizim mağazalarımızda bugün yapılanı öğrenirsin, sonra kendi mağazanda koçlarının desteğiyle uygularsın.</p></div>
+      <div class="item"><h3>“Bütçem yeter mi?”</h3><p>Görüşmede bunu açıkça konuşuyoruz. Bütçen bu yol için uygunsa planı ona göre kuruyoruz. Uygun değilse bunu da söylüyoruz.</p></div>
+      <div class="item"><h3>“Ne kadar sürede sonuç alırım?”</h3><p>Kişiye, bütçeye ve ayırdığın zamana göre değişir; kesin bir süre vermiyoruz. Görüşmede senin durumuna göre gerçekçi bir takvim konuşuyoruz.</p></div>
+      <div class="item"><h3>“Takılırsam ne olacak?”</h3><p>Koç paneli üzerinden istediğin an koçlarına yazabilirsin. Her gün de canlı yayındayız.</p></div>
+      <div class="item"><h3>“Neden pazaryeri değil de kendi site?”</h3><p>Pazaryerinde müşteri platformun olur, fiyatı çoğu zaman rakibin belirler ve her satıştan komisyon kesilir. Kendi sitende müşteri, fiyat ve marka senin olur. Biz de öğrencilerimiz de yalnız kendi sitelerimizde satıyoruz.</p></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Görüşmeden önce izle</h2>
-    <p class="lead">Roasell’de nasıl çalıştığımızı ve görüşmede neyi konuşacağımızı bu videoda anlattık.</p>
-    <div class="video"><video src="/lpb/vsl.mp4" poster="/lpb/vsl.jpg" controls playsinline preload="metadata"></video></div>
-  </div>
-</section>
-
+<!-- 5. SSS -->
 <section class="alt">
   <div class="wrap">
-    <h2>Görüşmede neler konuşacağız?</h2>
-    <ul class="checks">
-      <li>Şu anki durumun ve seni nerede tıkadığın</li>
-      <li>Bütçene ve zamanına göre izlenebilecek en mantıklı yol</li>
-      <li>Bu yolun şu an sana uygun olup olmadığı, açık ve net şekilde</li>
-    </ul>
-    <div class="note"><b>Gelemeyecek misin?</b> E-postandaki bağlantıdan saatini değiştirebilirsin. Lütfen görüşmeyi boş bırakma; o saati bekleyen başka biri olabilir.</div>
+    <h2>Sık sorulanlar</h2>
+    <details><summary>Görüşmede tam olarak ne oluyor?</summary><p>Seni, hedefini ve bütçeni konuşuyoruz ve sana göre bir yol haritası çıkarıyoruz. Mentörlük sana uygunsa nasıl işlediğini ve ücretini anlatıyoruz. Uygun değilse bunu açıkça söylüyoruz. Karar senin.</p></details>
+    <details><summary>Mentörlük nasıl işliyor?</summary><p>İki adımda: Önce kendi mağazalarımızda bugün yaptığımızı öğrenirsin, sonra aynısını kendi mağazanda yaparsın. Her gün canlı yayın var. Takıldığın an da koç panelinden koçlarına yazabilirsin.</p></details>
+    <details><summary>Görüşme gerçekten ücretsiz mi?</summary><p>Evet.</p></details>
   </div>
 </section>
 
-<footer>© Roasell</footer>
+<!-- 6. SAAT DEĞİŞİKLİĞİ -->
+<section class="resched">
+  <div class="wrap">
+    <h2>Gelemeyecek misin?</h2>
+    <p>Sorun değil, sadece haber ver. Onay e-postandaki bağlantıdan görüşme saatini değiştirebilirsin. Senin için ayrılan saati başka biri kullanabilsin.</p>
+  </div>
+</section>
 
-<script>try{ym(109599095,'reachGoal','randevu_tesekkur');}catch(e){}</script>
+<footer>
+  <div class="wrap">
+    <p class="small">Görüşme ücretsizdir. Rakamlar ciro rakamıdır, kâr değildir. Kazanç garantisi verilmez; sonuçlar kişiye, bütçeye ve emeğe göre değişir. Öğrenci deneyimleri kişiseldir ve tipik sonuç olmayabilir.</p>
+    <p class="small">© Roasell</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* Görüşme öncesi video: oynat düğmesi */
+  var f = document.getElementById('vsl'), v = f.querySelector('video');
+  f.querySelector('.vplay').addEventListener('click', function () { f.classList.add('oynuyor'); v.controls = true; v.play(); try { ym(109599095, 'reachGoal', 'randevu_video_oynat'); } catch (e) {} });
+  v.addEventListener('play', function () { f.classList.add('oynuyor'); v.controls = true; });
+  try { ym(109599095, 'reachGoal', 'randevu_tesekkur'); } catch (e) {}
+
+  /* Öğrenci videoları: kapağa tıklayınca Vimeo oynatıcı */
+  document.querySelectorAll('[data-vimeo]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (a.dataset.playing) return;
+      a.dataset.playing = '1';
+      var f = document.createElement('iframe');
+      f.src = 'https://player.vimeo.com/video/' + a.dataset.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.title = a.getAttribute('aria-label') || 'Öğrenci videosu';
+      f.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;border:0');
+      a.appendChild(f);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
