@@ -117,7 +117,7 @@
         err.hidden = true;
       });
     });
-    form.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', function () { err.hidden = true; }); });
+    form.querySelectorAll('input, textarea').forEach(function (i) { i.addEventListener('input', function () { err.hidden = true; }); i.addEventListener('change', function () { err.hidden = true; }); });
 
     var fail = function (text, field) {
       err.textContent = text; err.hidden = false;
@@ -132,11 +132,19 @@
       if (name.length < 3) return fail('Lütfen adını soyadını yaz.', form.elements.name);
       if (!phoneOk(phone)) return fail('Telefon numaran eksik görünüyor.', form.elements.phone);
       if (!budget) return fail('Bir bütçe aralığı seç.', form.querySelector('.bbtn'));
+      // İsteğe bağlı alanlar (yalnız sayfada varsa): "Şu an neredesin?" zorunlu, "engel" serbest → Deneyim sütunu
+      var durumEls = form.querySelectorAll('input[name="durum"]');
+      var durumSec = form.querySelector('input[name="durum"]:checked');
+      if (durumEls.length && !durumSec) return fail('Şu an nerede olduğunu işaretle.', durumEls[0]);
+      var engelEl = form.elements.engel;
+      var experience = [durumSec ? durumSec.value : '', engelEl ? engelEl.value.trim() : ''].filter(Boolean).join(' | ');
       if (btn.disabled) return;
       btn.disabled = true;
 
       var qualified = BUDGETS.indexOf(budget) > 0; // 1.001 $ ve üzeri
-      var lead = { name: name, phone: phone, budget: budget };
+      var lead = { name: name, phone: phone, budget: budget, experience: experience };
+      card.querySelectorAll('[data-f="ad"]').forEach(function (el) { el.textContent = name.split(/\s+/)[0]; });
+      card.querySelectorAll('[data-f="tel"]').forEach(function (el) { el.textContent = phone; });
 
       goal('lp_form'); goal(PAGE + '_form');
       fb('Lead', { content_name: PAGE });
