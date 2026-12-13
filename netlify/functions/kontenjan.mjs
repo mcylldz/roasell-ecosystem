@@ -29,9 +29,15 @@ export default async () => {
   try {
     if (!etkinlikUri) {
       const me = await cal('/users/me', token);
-      const et = await cal('/event_types?count=100&active=true&user=' + encodeURIComponent(me.resource.uri), token);
-      const bul = (et.collection || []).find((e) => (e.slug === SLUG) || String(e.scheduling_url || '').endsWith('/' + SLUG));
-      if (!bul) throw new Error('etkinlik bulunamadı');
+      const eslesir = (e) => e.slug === SLUG || String(e.scheduling_url || '').replace(/\/$/, '').endsWith('/' + SLUG);
+      // Önce kullanıcının, bulunamazsa organizasyonun tüm etkinliklerine bak (etkinlik başka bir üyeye ait olabilir)
+      let liste = (await cal('/event_types?count=100&user=' + encodeURIComponent(me.resource.uri), token)).collection || [];
+      let bul = liste.find(eslesir);
+      if (!bul && me.resource.current_organization) {
+        liste = (await cal('/event_types?count=100&organization=' + encodeURIComponent(me.resource.current_organization), token)).collection || [];
+        bul = liste.find(eslesir);
+      }
+      if (!bul) throw new Error('etkinlik bulunamadı; görülenler: ' + liste.map((e) => e.slug).join(', '));
       etkinlikUri = bul.uri;
     }
     // Calendly en çok 7 günlük aralık kabul ediyor; başlangıç gelecekte olmalı
