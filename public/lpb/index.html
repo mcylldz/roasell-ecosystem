@@ -184,6 +184,23 @@
 
   .hero .watch{margin:28px 0 10px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--cta)}
   .hero .video{margin-top:0}
+  /* Video çerçevesi: dönen tema renkli kenarlık + oynat düğmesi */
+  @property --vf-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .vframe{position:relative;margin:0 auto;padding:3px;border-radius:21px;background:conic-gradient(from var(--vf-a),var(--cta),var(--blue) 25%,var(--navy2) 45%,var(--cta) 60%,var(--blue) 80%,var(--cta));animation:vf-spin 5s linear infinite;box-shadow:0 0 0 1px rgba(255,210,63,.18),0 18px 60px -12px rgba(58,102,240,.55),0 0 46px -10px rgba(255,210,63,.45)}
+  .vframe .video{margin:0;border:0;border-radius:18px}
+  @keyframes vf-spin{to{--vf-a:360deg}}
+  .vplay{position:absolute;inset:3px;border-radius:18px;border:0;padding:16px;cursor:pointer;background:linear-gradient(180deg,rgba(10,17,36,0) 55%,rgba(10,17,36,.6));display:flex;align-items:flex-end;justify-content:flex-start;font:inherit;color:#fff}
+  .vplay .pill{display:inline-flex;align-items:center;gap:12px;background:rgba(10,17,36,.78);border:1px solid rgba(255,210,63,.55);border-radius:999px;padding:6px 18px 6px 6px;backdrop-filter:blur(4px);transition:transform .2s}
+  .vplay .btn{position:relative;width:52px;height:52px;border-radius:50%;background:var(--cta);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+  .vplay .btn::after{content:"";border-left:17px solid var(--cta-ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+  .vplay .btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--cta);animation:vf-pulse 1.8s ease-out infinite}
+  .vplay:hover .pill{transform:scale(1.04)}
+  .vplay .lbl{font-weight:700;font-size:15px;letter-spacing:.02em}
+  @media(max-width:480px){.vplay{padding:10px}.vplay .btn{width:42px;height:42px}.vplay .lbl{font-size:13px}}
+  @keyframes vf-pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  .vframe.oynuyor .vplay{display:none}
+  @media (prefers-reduced-motion:reduce){.vframe,.vplay .btn::before{animation:none}}
+
   .gaps{display:grid;gap:14px;margin-top:22px}
   .gap{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:14px;padding:20px;background:#fff}
   .gap .n{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--no)}
@@ -232,7 +249,8 @@ fetch('/.netlify/functions/kontenjan').then(function (r) { return r.json(); }).t
     <p class="sub">Bizim mağazalarımızda bugün çalışanı görürsün, aynısını ekibimizin desteğiyle kendi mağazanda kurarsın.</p>
 
     <p class="watch">▼ Başvurmadan önce izle</p>
-    <div class="video"><video src="/lpb/vsl.mp4" poster="/lpb/vsl.jpg" controls playsinline preload="metadata" aria-label="Canlı Mağaza Modeli videosu"></video></div>
+    <div class="vframe" id="vsl"><div class="video"><video src="/lpb/vsl.mp4" poster="/lpb/vsl-kapak.jpg" playsinline preload="metadata" aria-label="Canlı Mağaza Modeli videosu"></video></div><button type="button" class="vplay" aria-label="Videoyu oynat"><span class="pill"><span class="btn"></span><span class="lbl">Videoyu izle · 3 dk</span></span></button></div>
+    <script>(function(){var f=document.getElementById('vsl'),v=f.querySelector('video');f.querySelector('.vplay').addEventListener('click',function(){f.classList.add('oynuyor');v.controls=true;v.play();try{ym(109599095,'reachGoal','lpb_video_oynat')}catch(e){}});v.addEventListener('play',function(){f.classList.add('oynuyor');v.controls=true});})();</script>
 
     <div class="postvid">
       <p>E-ticarete başlamak için bir bütçe ayırdın ve aylardır araştırıyorsun. Ya da başladın, birkaç sipariş aldın ve takıldın. Sorun çoğu zaman bilgi eksikliği değil. Bu işi bugün yapmayan birinden öğreniyorsun, uygulamaya geçtiğinde de yanında kimse olmuyor.</p>
