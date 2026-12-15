@@ -141,16 +141,18 @@
       if (btn.disabled) return;
       btn.disabled = true;
 
-      var qualified = BUDGETS.indexOf(budget) > 0; // 1.001 $ ve üzeri
+      var bIdx = BUDGETS.indexOf(budget);
+      var nitelikli = bIdx > 0;  // 1.001 $ ve üzeri → Meta "Nitelikli Lead" ve Yandex lp_nitelikli (değişmedi)
+      var qualified = bIdx > 1;  // 1.501 $ ve üzeri → Calendly (15 Ara 2026'dan beri; önce 1.001 $)
       var lead = { name: name, phone: phone, budget: budget, experience: experience };
       card.querySelectorAll('[data-f="ad"]').forEach(function (el) { el.textContent = name.split(/\s+/)[0]; });
       card.querySelectorAll('[data-f="tel"]').forEach(function (el) { el.textContent = phone; });
 
       goal('lp_form'); goal(PAGE + '_form');
       fb('Lead', { content_name: PAGE });
-      // 1.001 $ ve üzeri bütçe → nitelikli lead (randevu alsın almasın, takvim açılmadan önce atılır).
-      // Meta'da bu özel olaydan "Nitelikli Lead" özel dönüşümü oluşturulur.
-      if (qualified) {
+      // 1.001 $ ve üzeri bütçe → nitelikli lead (takvime gitsin gitmesin, randevu alsın almasın).
+      // Meta'da bu olaydan "Nitelikli Lead" özel dönüşümü oluşturulur.
+      if (nitelikli) {
         goal('lp_nitelikli');
         // Standart olay: Meta yeni özel olayları "doğrulanmamış" sayıp engelleyebiliyor, bu engellenmez.
         fb('SubmitApplication', { content_name: PAGE });
