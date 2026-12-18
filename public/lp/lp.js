@@ -1,7 +1,7 @@
 /* roasellrandevu.com /lpa /lpb /lpc — ortak form, takvim ve video mantığı.
  * Sayfa ayarları <body data-page="lpa" data-cal-bg="..." data-cal-text="..." data-cal-primary="...">.
  * Akış: ad + telefon + bütçe zorunlu → her kayıt RoaSell Leads tablosuna yazılır →
- * bütçe 1.001 $ ve üzeriyse Calendly takvimi açılır, değilse "seni arayacağız" mesajı. */
+ * bütçe 1.501 $ ve üzeriyse Calendly takvimi açılır, değilse "seni arayacağız" mesajı. */
 (function () {
   'use strict';
   var body = document.body;
@@ -9,7 +9,7 @@
   // RoaSell Leads → Kayitlar (mentorluk sayfasıyla aynı Apps Script)
   var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxnuHWit73LlDNLZxGem2zsiWc2US46cOjYh1OC8UCHdCN1lr44-vFqib_dlJYoL_3Vww/exec';
   var YM_ID = 109599095;
-  var BUDGETS = ['0 – 1.000 $', '1.001 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];
+  var BUDGETS = ['0 – 500 $', '501 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];  // 18 Ara 2026'dan beri; önce 0 – 1.000 / 1.001 – 1.500
   var CAL_BASE = 'https://calendly.com/roasell/roasell-analiz-gorusmesi';
 
   var qs = new URLSearchParams(location.search);
@@ -142,7 +142,7 @@
       btn.disabled = true;
 
       var bIdx = BUDGETS.indexOf(budget);
-      var nitelikli = bIdx > 0;  // 1.001 $ ve üzeri → Meta "Nitelikli Lead" ve Yandex lp_nitelikli (değişmedi)
+      var nitelikli = bIdx > 1;  // 1.501 $ ve üzeri → Meta "Nitelikli Lead" ve Yandex lp_nitelikli (18 Ara 2026'dan beri; önce 1.001 $)
       var qualified = bIdx > 1;  // 1.501 $ ve üzeri → Calendly (15 Ara 2026'dan beri; önce 1.001 $)
       var lead = { name: name, phone: phone, budget: budget, experience: experience };
       card.querySelectorAll('[data-f="ad"]').forEach(function (el) { el.textContent = name.split(/\s+/)[0]; });
@@ -150,7 +150,7 @@
 
       goal('lp_form'); goal(PAGE + '_form');
       fb('Lead', { content_name: PAGE });
-      // 1.001 $ ve üzeri bütçe → nitelikli lead (takvime gitsin gitmesin, randevu alsın almasın).
+      // 1.501 $ ve üzeri bütçe → nitelikli lead (takvime gitsin gitmesin, randevu alsın almasın).
       // Meta'da bu olaydan "Nitelikli Lead" özel dönüşümü oluşturulur.
       if (nitelikli) {
         goal('lp_nitelikli');
