@@ -34,10 +34,16 @@
     return CAL_BASE + '?' + p.toString();
   };
 
+  // Trafik kaynağı (utm_source / utm_medium / utm_campaign / utm_content) tabloya UA sütununun başında
+  // "[kaynak: instagram / organik / lpb_insta]" olarak yazılır; LP ABC "Kaynak" sütunu buradan okur.
+  // Sayfa sütunu bilerek değişmez: LP ABC ve analizler "lpa/lpb/lpc" değerine göre sayıyor.
+  var kaynak = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
+    .map(function (k) { return (utm[k] || '').replace(/[\[\]]/g, '').slice(0, 60); })
+    .filter(Boolean).join(' / ');
   var post = function (data, beacon) {
     var payload = JSON.stringify(Object.assign({
       email: '', experience: '', page: PAGE,
-      ts: new Date().toISOString(), ua: navigator.userAgent
+      ts: new Date().toISOString(), ua: (kaynak ? '[kaynak: ' + kaynak + '] ' : '') + navigator.userAgent
     }, data));
     try {
       if (beacon && navigator.sendBeacon) {
