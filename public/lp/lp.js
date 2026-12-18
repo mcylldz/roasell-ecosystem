@@ -9,7 +9,7 @@
   // RoaSell Leads → Kayitlar (mentorluk sayfasıyla aynı Apps Script)
   var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxnuHWit73LlDNLZxGem2zsiWc2US46cOjYh1OC8UCHdCN1lr44-vFqib_dlJYoL_3Vww/exec';
   var YM_ID = 109599095;
-  var BUDGETS = ['0 – 500 $', '501 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];  // 18 Ara 2026'dan beri; önce 0 – 1.000 / 1.001 – 1.500
+  var BUDGETS = ['0 – 500 $', '501 – 1.000 $', '1.001 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];  // 19 Ara 2026'dan beri (18 Ara: 0 – 500 / 501 – 1.500; önce 0 – 1.000 / 1.001 – 1.500)
   var CAL_BASE = 'https://calendly.com/roasell/roasell-analiz-gorusmesi';
 
   var qs = new URLSearchParams(location.search);
@@ -148,18 +148,21 @@
       btn.disabled = true;
 
       var bIdx = BUDGETS.indexOf(budget);
-      var nitelikli = bIdx > 1;  // 1.501 $ ve üzeri → Meta "Nitelikli Lead" ve Yandex lp_nitelikli (18 Ara 2026'dan beri; önce 1.001 $)
-      var qualified = bIdx > 1;  // 1.501 $ ve üzeri → Calendly (15 Ara 2026'dan beri; önce 1.001 $)
+      // Meta "Nitelikli Lead" (SubmitApplication + NitelikliLead): 1.001 $ ve üzeri (19 Ara 2026'dan beri; 18 Ara'da 1.501 $, önce 1.001 $).
+      // Randevu reklam seti Meta'da Schedule olayına göre optimize edilir (Calendly'de randevu alınınca gider).
+      var nitelikli = bIdx >= 2;
+      var yandexNitelikli = bIdx >= 3;  // Yandex lp_nitelikli: 1.501 $ ve üzeri (değişmedi)
+      var qualified = bIdx >= 3;  // 1.501 $ ve üzeri → Calendly (15 Ara 2026'dan beri)
       var lead = { name: name, phone: phone, budget: budget, experience: experience };
       card.querySelectorAll('[data-f="ad"]').forEach(function (el) { el.textContent = name.split(/\s+/)[0]; });
       card.querySelectorAll('[data-f="tel"]').forEach(function (el) { el.textContent = phone; });
 
       goal('lp_form'); goal(PAGE + '_form');
       fb('Lead', { content_name: PAGE });
-      // 1.501 $ ve üzeri bütçe → nitelikli lead (takvime gitsin gitmesin, randevu alsın almasın).
+      // 1.001 $ ve üzeri bütçe → Meta nitelikli lead (takvime gitsin gitmesin, randevu alsın almasın).
       // Meta'da bu olaydan "Nitelikli Lead" özel dönüşümü oluşturulur.
+      if (yandexNitelikli) goal('lp_nitelikli');
       if (nitelikli) {
-        goal('lp_nitelikli');
         // Standart olay: Meta yeni özel olayları "doğrulanmamış" sayıp engelleyebiliyor, bu engellenmez.
         fb('SubmitApplication', { content_name: PAGE });
         if (window.fbq) try {
