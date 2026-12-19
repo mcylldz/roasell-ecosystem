@@ -75,6 +75,11 @@
   .cta.block{display:flex;width:100%}
   .hero .cta{margin-top:24px}
   .hero .proofline{margin:14px 0 0;font-size:14px;color:#C9D2EA}
+  .paylasim{padding:52px 0 40px}
+  .paylasim .phint{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--blue)}
+  .pscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 16px;max-width:1160px;margin:14px auto 6px;align-items:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .pscroll a{flex:0 0 min(84vw,380px);scroll-snap-align:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(10,17,36,.07)}
+  .pscroll img{display:block;width:100%;height:auto}
   .hero .proofline b{color:#fff}
   .hero .sub{font-size:18px;line-height:1.7;color:#D7DDEE;max-width:640px;margin:26px auto 0}
 
@@ -259,9 +264,32 @@ fetch('/.netlify/functions/kontenjan').then(function (r) { return r.json(); }).t
       <p class="fine">Rakamlar ciro rakamıdır, kâr değildir.</p>
     </div>
 
-    <a class="cta" href="#form">Ücretsiz keşif görüşmemi ayır</a>
-    <p class="proofline">Görüşme ücretsiz · Uygunsan mentörlüğü anlatıyoruz, değilse söylüyoruz</p>
+    <a class="cta" href="#form">Şimdi Randevu Al</a>
   </div>
+</section>
+
+<!-- 1b. TOPLULUK PAYLAŞIMLARI (ekran görüntüleri; isimler bulanık) -->
+<section class="paylasim">
+  <div class="wrap">
+    <p class="eyebrow">Topluluktan</p>
+    <h2>Bu ay toplulukta paylaşılan sonuçlar.</h2>
+    <p class="lead">Mentörlükteki kişilerin kendi paylaşımları. İsimleri gizlilik için bulanıklaştırdık.</p>
+    <p class="phint">Kaydırarak gez →</p>
+  </div>
+  <div class="pscroll" aria-label="Topluluk paylaşımları">
+    <a href="/lpb/kanit/k4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k4.jpg" width="968" height="605" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k5.jpg" width="986" height="503" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k6.jpg" width="926" height="1284" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k7.jpg" width="996" height="475" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k8.jpg" width="982" height="370" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k9.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k9.jpg" width="1002" height="555" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k10.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k10.jpg" width="998" height="675" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k11.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k11.jpg" width="970" height="1266" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k12.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k12.jpg" width="990" height="680" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k13.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k13.jpg" width="986" height="1090" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+    <a href="/lpb/kanit/k14.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/lpb/kanit/k14.jpg" width="994" height="1196" alt="Topluluk paylaşımı: mağaza sonucu"></a>
+  </div>
+  <div class="wrap"><p class="small">Rakamlar ciro rakamıdır, kâr değildir. Sonuçlar kişiden kişiye değişir.</p></div>
 </section>
 
 <!-- 2. İKİ BOŞLUK (videodaki teşhis) -->
