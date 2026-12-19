@@ -1,7 +1,7 @@
 /* roasellrandevu.com /lpa /lpb /lpc — ortak form, takvim ve video mantığı.
  * Sayfa ayarları <body data-page="lpa" data-cal-bg="..." data-cal-text="..." data-cal-primary="...">.
  * Akış: ad + telefon + bütçe zorunlu → her kayıt RoaSell Leads tablosuna yazılır →
- * bütçe 1.501 $ ve üzeriyse Calendly takvimi açılır, değilse "seni arayacağız" mesajı. */
+ * bütçe 1.001 $ ve üzeriyse Calendly takvimi açılır, değilse "seni arayacağız" mesajı. */
 (function () {
   'use strict';
   var body = document.body;
@@ -9,7 +9,7 @@
   // RoaSell Leads → Kayitlar (mentorluk sayfasıyla aynı Apps Script)
   var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxnuHWit73LlDNLZxGem2zsiWc2US46cOjYh1OC8UCHdCN1lr44-vFqib_dlJYoL_3Vww/exec';
   var YM_ID = 109599095;
-  var BUDGETS = ['0 – 500 $', '501 – 1.000 $', '1.001 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];  // 19 Ara 2026'dan beri (18 Ara: 0 – 500 / 501 – 1.500; önce 0 – 1.000 / 1.001 – 1.500)
+  var BUDGETS = ['0 – 1.000 $', '1.001 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];  // 19 Ara 2026: ilk teste (12 Ara) geri dönüldü (arada 18 Ara: 0 – 500 / 501 – 1.500, 19 Ara: altı aralık)
   var CAL_BASE = 'https://calendly.com/roasell/roasell-analiz-gorusmesi';
 
   var qs = new URLSearchParams(location.search);
@@ -148,11 +148,11 @@
       btn.disabled = true;
 
       var bIdx = BUDGETS.indexOf(budget);
-      // Meta "Nitelikli Lead" (SubmitApplication + NitelikliLead): 1.001 $ ve üzeri (19 Ara 2026'dan beri; 18 Ara'da 1.501 $, önce 1.001 $).
+      // İlk test ayarı (12 Ara; 19 Ara 2026'da geri dönüldü): 1.001 $ ve üzeri → Meta nitelikli lead, Yandex lp_nitelikli ve Calendly.
       // Randevu reklam seti Meta'da Schedule olayına göre optimize edilir (Calendly'de randevu alınınca gider).
-      var nitelikli = bIdx >= 2;
-      var yandexNitelikli = bIdx >= 3;  // Yandex lp_nitelikli: 1.501 $ ve üzeri (değişmedi)
-      var qualified = bIdx >= 3;  // 1.501 $ ve üzeri → Calendly (15 Ara 2026'dan beri)
+      var nitelikli = bIdx >= 1;
+      var yandexNitelikli = bIdx >= 1;
+      var qualified = bIdx >= 1;  // 1.001 $ ve üzeri → Calendly
       var lead = { name: name, phone: phone, budget: budget, experience: experience };
       card.querySelectorAll('[data-f="ad"]').forEach(function (el) { el.textContent = name.split(/\s+/)[0]; });
       card.querySelectorAll('[data-f="tel"]').forEach(function (el) { el.textContent = phone; });
