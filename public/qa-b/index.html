@@ -47,6 +47,10 @@ form :is(input,textarea){width:100%;min-height:54px;padding:12px 14px;border:1px
 form [aria-invalid=true]{border-color:var(--hata);box-shadow:inset 0 0 0 1px var(--hata)}.hata{color:var(--hata);font-weight:600}.hata:empty{display:none}
 form .dgm{justify-self:start}.kvkk{font-size:15px;color:var(--mut)}
 
+.ons{border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:14px 0;display:grid;gap:6px}.ons .gz{font-size:32px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden}.ons .gz i{font-style:normal;filter:blur(8px);user-select:none;padding:0 6px}.ons b{font-weight:600}#bos{font-weight:600;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+form .wa{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}form .wa input{width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--ink)}
+#hat{position:fixed;z-index:20;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:#fff;border:1px solid var(--ink);border-radius:6px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}#hat p{font-weight:600;flex:1 1 240px;line-height:1.4}#hat div{display:flex;gap:16px;align-items:center}#hat .dgm{width:auto;min-height:46px;padding:8px 18px;font-size:16px}
+
 /* yıldız: logodaki sekiz kol, testteki sekiz başlık */
 .yil{display:block;width:100%;max-width:430px;height:auto;overflow:visible}
 .yil rect{fill:var(--ink);transition:transform .55s cubic-bezier(.5,0,.2,1),fill .55s}
@@ -307,6 +311,27 @@ function sakla(){try{localStorage.setItem('roasell-darbogaz',JSON.stringify({no,
 /* Bar: ilk cevaplarda hızlı dolar, sona doğru yavaşlar. Süre yazıları şıklı adımları kapsar (adım başına ~5 sn). */
 const DOLU=[6,24,38,49,58,66,73,79,84,88,92];
 const sure=n=>n==0?'Ortalama 1 dakika sürer':n<6?'1 dakikadan az kaldı':n<9?'30 saniyeden az kaldı':'10 saniyeden az kaldı';
+/* ---- bilgi adımı: yarısı açık sonuç, gerçek boş saatler, WhatsApp tercihi, hatırlatma ---- */
+const BEDEL={karar:'diğer adımların hiçbiri başlamıyor.',yon:'aynı konulara dönülür, iş ilerlemez.',urun:'iyi bir reklam da sonucu değiştirmez.',tedarik:'gelen her yeni sipariş sorunu büyütür.',kurulum:'ürünün satıp satmayacağı öğrenilemez.',reklam:'asıl sorunun nerede olduğu da görünmez.',donusum:'reklam bütçesini artırmak kaybı büyütür.',gorunurluk:'eklenen yeni ürünler de aynı yerde takılır.',kar:'daha çok satmak yükü artırır, kazancı değil.',nakit:'satan bir ürün olsa bile büyüme durur.',ekip:'iş ancak sizin vaktiniz kadar büyür.',bagimlilik:'tek bir kural değişikliği bütün satışınızı etkileyebilir.',olcek:'bütçeyi artırmak kârı eritir.'};
+const SAYI_EK=['','i','si','ü','ü','i','sı','si','i','u','u','i'];
+function onSonuc(r){const n=r.iz.filter(x=>(x.r[r.bir]||0)>0).length,ad=DB[r.bir].ad;
+  return `<div class="ons"><p class="gz" role="img" aria-label="Darboğazınızın adı, bilgilerinizi yazınca açılır"><i>${'narelomisuv'.repeat(3).slice(0,Math.min(13,Math.max(6,ad.length-1)))}</i></p><p>11 cevabınızın <b>${n}’${SAYI_EK[n]}</b> aynı noktayı gösteriyor.</p><p>Bu çözülmeden ${BEDEL[r.bir]}</p>${r.butce[1]>=AYAR.takvimSiniri?'<p id="bos" hidden></p>':''}</div>`}
+/* takvime gidecek kişiye Calendly'deki gerçek boş saat sayısı; saatler gelmezse hiçbir şey yazmaz */
+async function bosYaz(){const G=$('bos')&&await saatGetir(),el=$('bos');if(!G||!el)return;const[x,y]=G.map(g=>g.saatler.length);if(!x&&!y)return;
+  el.textContent=x&&y?`Bugün ${x}, yarın ${y} boş görüşme saati var.`:x?`Bugün ${x} boş görüşme saati var.`:`Yarın ${y} boş görüşme saati var.`;el.hidden=false}
+const waAlani=()=>`<label class="wa"><input type="checkbox" id="fWa" ${taslak.wa?'checked':''}><span>Beni aramayın, WhatsApp’tan yazın</span></label>`;
+const waMi=()=>{if(kisi)return!!kisi.wa;try{return sessionStorage.getItem('roasell-iletisim')=='WhatsApp'}catch{return false}};
+/* Hatırlatma bir kez çıkar: formda 25 sn hareketsizlik, sekmeden ayrılıp dönme ya da farenin pencereden çıkması. Geri tuşuna dokunmaz. */
+let hatOldu=false,hatT=0,gizliAn=0,asilBaslik='';
+const bilgide=()=>ekran=='soru'&&!!$('frm')&&!$('funnel')?.hidden;
+function hatKur(){clearTimeout(hatT);if(!bilgide())$('hat')?.remove();else if(!hatOldu)hatT=setTimeout(hatAc,25000)}
+function hatAc(){if(hatOldu||!bilgide()||$('gon').disabled)return;hatOldu=true;clearTimeout(hatT);
+  document.body.insertAdjacentHTML('beforeend','<div id="hat" role="status"><p>11 soruyu cevapladınız, sonucunuz hazır. Görmeden çıkmayın.</p><div><button type="button" class="dgm" data-hat="ac">Sonucu göster</button><button type="button" class="duz" data-hat="kapat">Kapat</button></div></div>')}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-hat]');if(!b)return;$('hat')?.remove();if(b.dataset.hat=='ac'){const f=[$('fAd'),$('fTel')].find(x=>x&&!x.value.trim())||$('gon');f?.scrollIntoView({block:'center'});f?.focus()}});
+for(const o of['input','pointerdown','scroll','keydown'])addEventListener(o,()=>{if(bilgide()&&!hatOldu)hatKur()},{passive:true});
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)hatAc()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){gizliAn=Date.now();if(bilgide()){asilBaslik=document.title;document.title='Sonucunuz hazır'}}else{if(asilBaslik){document.title=asilBaslik;asilBaslik=''}if(gizliAn&&Date.now()-gizliAn>3000)hatAc()}});
+
 function sec(i){
   if(kilit)return;const b=$('alan').querySelector(`[data-i="${i}"]`);if(!b)return;kilit=true;
   $('alan').querySelectorAll('.sec').forEach(x=>x.classList.remove('sec'));b.classList.add('sec');
@@ -319,8 +344,8 @@ function kaynak(){const u=[];try{new URLSearchParams(location.search).forEach((v
 function paket(r,k,olay){
   const tk=r.bitti&&r.butce[1]>=AYAR.takvimSiniri,c=r.iz.map(x=>x.s+' → '+x.c);
   return{no,tarih:new Date().toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',''),
-   ad:k?.ad||'',telefon:k?.tel||'',asama:DAL[r.b]||'',
-   durum:olay=='randevu'||olay=='gorusmeci'?'Randevu aldı':k?(tk?'Takvime yönlendi':'Aranacak'):r.bitti?'Bilgi bırakmadı':'Yarıda bıraktı',
+   ad:k?.ad||'',telefon:k?.tel||'',iletisim:k?(k.wa?'WhatsApp':'Telefon'):'',asama:DAL[r.b]||'',
+   durum:olay=='randevu'||olay=='gorusmeci'?'Randevu aldı':k?(tk?'Takvime yönlendi':k.wa?'WhatsApp’tan yazılacak':'Aranacak'):r.bitti?'Bilgi bırakmadı':'Yarıda bıraktı',
    darbogaz:r.bitti?DB[r.bir].ad:'',kok:r.bitti?r.kok:'',ikinci:r.bitti?(r.iki?DB[r.iki].ad:'Belirgin değil'):'',netlik:r.bitti?r.net:'',
    butce:r.bitti?r.butce[0]:'',tanima:r.bitti?r.tanima:'',kisiNotu:k?notu:'',takvim:k?(tk?'Evet':'Hayır'):'',randevu:olay=='randevu'||olay=='gorusmeci'?'Evet':k?'Hayır':'',teshis:'',not:'',
    soru:r.iz.length,...Object.fromEntries(Array.from({length:10},(_,i)=>['c'+(i+1),c[i]||''])),kaynak:kaynak()+', sürüm: kurumsal',gorusmeci:rnd?KISI[rnd.kim]?.ad||'':k&&!tk?'Yasemin':'',gorusmeZamani:rnd?zamanYaz(rnd.zaman):''};
@@ -332,14 +357,14 @@ async function gonder(e){
   $('fAd').setAttribute('aria-invalid',ad.length<3);$('fTel').setAttribute('aria-invalid',rk.length<10||rk.length>15);
   if(ad.length<3){h.textContent='Adınızı ve soyadınızı yazın.';return $('fAd').focus()}
   if(rk.length<10||rk.length>15){h.textContent='Telefonunuzu başında 0 ile, eksiksiz yazın.';return $('fTel').focus()}
-  const k={ad,tel},r=oynat(a);
+  const k={ad,tel,wa:$('fWa').checked},r=oynat(a);
   if(!AYAR.onizleme){
     if(!AYAR.webhook){h.textContent='Form şu an kayıt alamıyor, lütfen daha sonra tekrar deneyin.';console.error('AYAR.webhook boş');return}
     $('gon').disabled=true;$('gon').textContent='Gönderiliyor…';
     try{const y=await fetch(AYAR.webhook,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({olay:'form',...paket(r,k,'form')})});if(!(await y.json()).ok)throw 0}
     catch{h.textContent='Bağlantı kurulamadı, bilgileriniz gönderilmedi. Tekrar deneyin.';$('gon').disabled=false;$('gon').textContent='Tekrar gönder';return}}
   
-  kisi=k;const tk=r.butce[1]>=AYAR.takvimSiniri;if(tk)saatGetir();ekran=AYAR.karsilama?'yukle':'sonuc';
+  kisi=k;$('hat')?.remove();try{sessionStorage.setItem('roasell-iletisim',k.wa?'WhatsApp':'Telefon')}catch{}const tk=r.butce[1]>=AYAR.takvimSiniri;if(tk)saatGetir();ekran=AYAR.karsilama?'yukle':'sonuc';
   hedef('lp_form');hedef('qa_form');fb('Lead');
   if(tk){hedef('lp_nitelikli');fb('SubmitApplication');fb('NitelikliLead',1)} // 1.001 $ ve üzeri, /lpa /lpb /lpc ile aynı kural
   ciz(true);
@@ -493,7 +518,7 @@ function ciz(odak){
   $('test').hidden=bit;$('sonuc').hidden=!bit;$('ayak').hidden=!bit||ekran=='yukle';
   if(bit){const el=$('sonuc');
     if(ekran=='yukle')yukleCiz(el,()=>{ekran=r.butce[1]>=AYAR.takvimSiniri?'esles':'arama';ciz(true)},r);
-    else if(ekran=='arama')aramaCiz(el,{r,ad:kisi?.ad,tel:kisi?.tel});else if(ekran=='takvim')takvimCiz(el);
+    else if(ekran=='arama')aramaCiz(el,{r,ad:kisi?.ad,tel:kisi?.tel,wa:waMi()});else if(ekran=='takvim')takvimCiz(el);
     else if(ekran=='randevu')gorusCiz(el,{kim:rnd?.kim,r,ad:kisi?.ad||rnd?.ad,zaman:rnd?.zaman});else eslesCiz(el,{r,ad:kisi?.ad});
     if(odak)scrollTo(0,0);return}
   const son=r.bitti&&notGecti,n=a.length,yz=son?98:r.bitti?95:DOLU[n];
@@ -505,10 +530,11 @@ function ciz(odak){
   const geri=n?'<button type="button" class="duz" id="geri">Önceki soru</button>':'';
   $('alan').innerHTML=r.bitti&&!notGecti?`<h2 tabindex="-1" id="qb">${NOT_S}</h2><p class="alt">İsteğe bağlı, boş bırakabilirsiniz.</p>
     <form id="nfrm"><label class="a" for="fNot">Notunuz<textarea class="ym-disable-keys" id="fNot" rows="5" maxlength="1000" placeholder="Örneğin ne sattığınız ya da hedefiniz">${esc(notu)}</textarea></label><button class="dgm">Devam et</button></form>${geri}`
-   :r.bitti?`<h2 tabindex="-1" id="qb">Bilgilerinizi yazın, sonucu gösterelim</h2><p class="alt">Görüşme için size bu numaradan ulaşırız.</p>
+   :r.bitti?`<h2 tabindex="-1" id="qb">Darboğazınız belli oldu</h2>${onSonuc(r)}<p class="alt">Sonucu görmek için bilgilerinizi yazın.</p>
     <form id="frm" novalidate><label class="a" for="fAd">Ad soyad<input class="ym-disable-keys" id="fAd" autocomplete="name" value="${esc(taslak.ad)}"></label><label class="a" for="fTel">Telefon<input class="ym-disable-keys" id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" value="${esc(taslak.tel)}"></label>
-    <p class="hata" id="hata" role="alert"></p><button class="dgm" id="gon">Sonucu göster</button>${AYAR.kvkk?`<a class="kvkk" href="${esc(AYAR.kvkk)}" target="_blank" rel="noopener">Kişisel verilere ilişkin aydınlatma metni</a>`:''}</form>${geri}`
+    ${waAlani()}<p class="hata" id="hata" role="alert"></p><button class="dgm" id="gon">Sonucu göster</button>${AYAR.kvkk?`<a class="kvkk" href="${esc(AYAR.kvkk)}" target="_blank" rel="noopener">Kişisel verilere ilişkin aydınlatma metni</a>`:''}</form>${geri}`
    :`<h2 tabindex="-1" id="qb">${esc(r.q.s)}</h2>${r.q.a?`<p class="alt">${esc(r.q.a)}</p>`:''}<div class="sik" role="group" aria-labelledby="qb">${r.q.o.map((o,i)=>`<button type="button" data-i="${i}" class="${eski[n]===i?'sec':''}">${esc(o[0])}</button>`).join('')}</div>${geri}`;
+  if(r.bitti&&!notGecti&&r.butce[1]>=AYAR.takvimSiniri)saatGetir();bosYaz();hatKur();
   if(odak){$('qb').focus({preventScroll:true});scrollTo(0,0)}
 }
 const tepe=`<header class="tepe"><div class="k"><div class="logo"><img src="${LOGO}" alt="Roasell" width="114" height="38" onerror="this.replaceWith('Roasell')"></div></div></header>`;
@@ -534,18 +560,18 @@ function eslesCiz(el,{r,ad}){
     <p>Görüşmenizi Dilara ya da Mehmet yapacak. Cevaplarınızı önceden okumuş olacaklar.</p>${satir([['Süre','25 dakika'],['Yer','Zoom'],['Ücret','Yok']])}
     <button type="button" class="dgm" data-takvim>Görüşme saati seçin</button><small>Program size uygunsa anlatırız, değilse söyleriz.</small></aside></div>${sozler(r.b)}`;tekKol(el,r);
 }
-function aramaCiz(el,{r,ad,tel}){
+function aramaCiz(el,{r,ad,tel,wa}){
   const e=TEL[r.b+'.'+r.bir]||TEL[r.bir];
   el.innerHTML=`${tepe}<div class="k rap"><div class="sol2">${teshis(r,ad)}<div class="ayr">${kanit(r)}<section><h2>Görüşmede netleştireceklerimiz</h2>${madde(e[0])}</section></div></div>
-   <aside class="yan"><h2>Sizi arayacağız</h2><div class="kisi"><div>${yuz('yasemin')}<div><b>Yasemin</b></div></div></div>
-    <p>Bilgileriniz bize ulaştı. Yasemin, cevaplarınızı okuyup sizi arayacak.</p>${satir([['Aranacak numara',String(tel||'').trim()],['Görüşme','Telefonla'],['Ücret','Yok']])}
-    <p><b>Aramadan önce:</b> ${esc(e[1])}</p><small>Tanımadığınız bir numaradan arayabiliriz. Müsait olmazsanız WhatsApp üzerinden yeni bir zaman belirleriz.</small></aside></div>${sozler(r.b)}`;tekKol(el,r);
+   <aside class="yan"><h2>${wa?'Size WhatsApp’tan yazacağız':'Sizi arayacağız'}</h2><div class="kisi"><div>${yuz('yasemin')}<div><b>Yasemin</b></div></div></div>
+    <p>Bilgileriniz bize ulaştı. Yasemin, cevaplarınızı okuyup ${wa?'size WhatsApp’tan yazacak':'sizi arayacak'}.</p>${satir([[wa?'Yazılacak numara':'Aranacak numara',String(tel||'').trim()],['Görüşme',wa?'WhatsApp’tan':'Telefonla'],['Ücret','Yok']])}
+    <p><b>${wa?'Mesajdan':'Aramadan'} önce:</b> ${esc(e[1])}</p><small>${wa?'Sizi aramayacağız. Mesaj tanımadığınız bir numaradan gelebilir.':'Tanımadığınız bir numaradan arayabiliriz. Müsait olmazsanız WhatsApp üzerinden yeni bir zaman belirleriz.'}</small></aside></div>${sozler(r.b)}`;tekKol(el,r);
 }
 function gorusCiz(el,{kim,r,ad,zaman}){
   const t=r?.bitti,e=t&&eldeKi(r),z=zamanYaz(zaman),k=KISI[kim];
   el.innerHTML=`${tepe}<div class="k rap"><div class="sol2"><div class="bas"><p>${ad?esc(ilkAd(ad))+', teşekkür ederiz':'Teşekkür ederiz'}</p><h1 tabindex="-1">Görüşmeniz oluşturuldu</h1><p class="kok">${k?`Görüşmeyi ${k.ad} yapacak ve cevaplarınızı önceden okumuş olacak.`:'Görüşmeye cevaplarınızı okuyarak geleceğiz.'}</p></div>
     <div class="ayr">${t?`<section><h2>Görüşmede netleştireceklerimiz</h2>${madde(e[0])}</section><section><h2>Görüşmeden önce</h2><p>${esc(e[1])}</p></section>`:''}
-    <div class="not2"><p>Bağlantı e-postanıza gelecek. Bilgisayardan ya da telefondaki ücretsiz Zoom uygulamasından katılabilirsiniz.</p><p>Görüşmeden önce sizi arayıp bir engel olup olmadığını soracağız. Müsait olmazsanız WhatsApp üzerinden yeni bir zaman belirleriz.</p></div></div></div>
+    <div class="not2"><p>Bağlantı e-postanıza gelecek. Bilgisayardan ya da telefondaki ücretsiz Zoom uygulamasından katılabilirsiniz.</p><p>${waMi()?'Görüşmeden önce bir engel olup olmadığını WhatsApp’tan yazıp soracağız, sizi aramayacağız.':'Görüşmeden önce sizi arayıp bir engel olup olmadığını soracağız. Müsait olmazsanız WhatsApp üzerinden yeni bir zaman belirleriz.'}</p></div></div></div>
    <aside class="yan">${k?`<div class="kisi"><div>${yuz(kim,1)}<div><span>Görüşeceğiniz kişi</span><b>${k.ad}</b></div></div></div>`:'<h2>Görüşme bilgileri</h2>'}${satir([z&&['Tarih',z.split(', ')[0]],z&&['Saat',z.split(', ')[1]],['Süre','25 dakika'],['Yer','Zoom']])}</aside></div>`;
 }
 
@@ -553,7 +579,7 @@ function gorusCiz(el,{kim,r,ad,zaman}){
 
 $('alan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||kilit)return;if(b.id=='geri'){if(notGecti)notGecti=false;else a.pop();sakla();ciz(true)}else if(b.dataset.i)sec(+b.dataset.i)});
 $('alan').addEventListener('submit',e=>{if(e.target.id!='nfrm')return gonder(e);e.preventDefault();notu=$('fNot').value.trim();notGecti=true;sakla();ciz(true)});
-$('alan').addEventListener('input',()=>{if($('fNot'))notu=$('fNot').value;if(!$('fAd'))return;taslak={ad:$('fAd').value,tel:$('fTel').value};$('hata').textContent='';document.querySelectorAll('#frm [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))});
+$('alan').addEventListener('input',()=>{if($('fNot'))notu=$('fNot').value;if(!$('fAd'))return;taslak={ad:$('fAd').value,tel:$('fTel').value,wa:$('fWa').checked};$('hata').textContent='';document.querySelectorAll('#frm [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))});
 $('sonuc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='degis'){a=[];ekran='soru';notGecti=false;ciz(true)}});
 $('sonuc').addEventListener('click',e=>{if(e.target.closest('[data-tekrar]'))ciz();if(e.target.closest('[data-takvim]')){hedef('qa_takvim');ekran='takvim';ciz(true)}if(e.target.closest('[data-geri]')){ekran='esles';ciz(true)}
   });
