@@ -25,15 +25,23 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
-/* Calendly dönüşü: görüşme bilgisi alınır, ad/e-posta/telefon reklam pikseline gitmesin diye adresten silinir */
-(function(){var q=new URLSearchParams(location.search);if(!q.get('assigned_to')&&!q.get('invitee_uuid'))return;try{if(self!==top){top.location.replace(location.href);return}}catch(e){}try{sessionStorage.setItem('roasell-randevu',JSON.stringify({kim:q.get('assigned_to'),zaman:q.get('event_start_time'),ad:q.get('invitee_full_name')||q.get('invitee_first_name')}))}catch(e){}history.replaceState(null,'',location.pathname)})();
+/* Calendly dönüşü: herkes /qa adresine döner; kişi testi hangi sayfada çözdüyse oraya gönderilir.
+   Görüşme bilgisi alınır, ad/e-posta/telefon reklam pikseline gitmesin diye adresten silinir. */
+(function(){var q=new URLSearchParams(location.search),B='/qa/',s=B;
+if(!q.get('assigned_to')&&!q.get('invitee_uuid')){try{localStorage.setItem('roasell-qa-sayfa',B)}catch(e){}return}
+try{if(localStorage.getItem('roasell-qa-sayfa')=='/qa-b/')s='/qa-b/'}catch(e){}
+var ic=false;try{ic=self!==top}catch(e){ic=true}
+if(ic||s!=B){window.__yonlen=1;var hedef=s+location.search;history.replaceState(null,'',location.pathname);try{(ic?top:self).location.replace(hedef)}catch(e){location.replace(hedef)}return}
+try{sessionStorage.setItem('roasell-randevu',JSON.stringify({kim:q.get('assigned_to'),zaman:q.get('event_start_time'),ad:q.get('invitee_full_name')||q.get('invitee_first_name')}))}catch(e){}history.replaceState(null,'',location.pathname)})();
+if(!window.__yonlen){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','170135295273206');fbq('track','PageView');
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109599095','ym');
 ym(109599095,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+}
 </script>
 <link rel="icon" href="/assets/logo.png">
-<meta property="og:description" content="E-ticarette seni en çok yavaşlatan noktayı gör, ücretsiz görüşmeni ayır.">
+<meta property="og:description" content="E-ticaret işinin nerede tıkandığını gör: ürün, tedarik, reklam, kâr, ekip ya da ölçekleme. Ardından ücretsiz görüşmeni ayır.">
 <meta property="og:image" content="https://roasellrandevu.com/lp/v/1195627606.jpg">
 </head>
 <body>
@@ -232,7 +240,6 @@ details .vr{padding:6px 0 24px}
 #kopD{color:var(--mut);font-weight:600}
 @media(max-width:760px){.kun,.ad{grid-template-columns:minmax(0,1fr)}.op{grid-template-columns:minmax(0,1fr)}}
 </style>
-
 <script>
 /* ============ AYARLAR: yalnız burayı doldur ============ */
 const AYAR={
@@ -345,7 +352,7 @@ olcek:[{s:'Büyütmeye çalışınca ne oluyor?',o:[['Bütçeyi artırınca ROAS
 };
 const ILK={s:'Şu anda hangi aşamadasın?',o:[['Sıfırdan başlamak istiyorum'],['Aktif olarak kendi sitemden satış yapıyorum'],['Aktif olarak Trendyol satışı yapıyorum']]};
 const DENEDI={sifir:['Ücretsiz içerik izledim','Ücretli eğitim aldım','Kendim deneyip para harcadım','Henüz bir şey yapmadım'],diger:['Kendi başıma deniyorum','Eğitim aldım','Ajans ya da freelancer ile çalıştım','Henüz bir şey yapmadım']};
-const SON='Peki bu işe ne kadar bütçe ayırabilirsin?';
+const SON=b=>b=='sifir'?'Peki bu işe ne kadar bütçe ayırabilirsin?':'Aylık pazarlama bütçen nedir?';
 const TANI={s:'Bizi ne kadar süredir tanıyorsun / takip ediyorsun?',o:[['İlk defa gördüm'],['1-12 ay'],['12+ ay']]};
 const BUTCE=[['0 – 1.000 $',0],['1.001 – 1.500 $',1001],['1.501 – 2.500 $',1501],['2.501 – 3.500 $',2501],['3.500 $ ve üzeri',3501]];
 
@@ -365,7 +372,7 @@ function oynat(a){
     if(n==7){const u=sirala().slice(0,3);return{s:'Önümüzdeki 30 günde yalnız birini çözebilsen hangisi olurdu?',o:u.map(k=>[DB[k].sec,k+'4'])}}
     if(n==8)return{s:'Bunun için bugüne kadar ne yaptın?',o:DENEDI[b=='sifir'?b:'diger'].map(x=>[x])};
     if(n==10)return{...TANI};
-    return{s:SON,a:'Sana uygun yolu buna göre önereceğiz.',o:BUTCE.map(x=>[x[0]])};
+    return{s:SON(b),a:'Sana uygun yolu buna göre önereceğiz.',o:BUTCE.map(x=>[x[0]])};
   };
   for(let n=0;n<11;n++){
     const q=soru(n);
@@ -452,7 +459,7 @@ function paket(r,k,olay){
    durum:olay=='randevu'||olay=='gorusmeci'?'Randevu aldı':k?(tk?'Takvime yönlendi':'Aranacak'):r.bitti?'Bilgi bırakmadı':'Yarıda bıraktı',
    darbogaz:r.bitti?DB[r.bir].ad:'',kok:r.bitti?r.kok:'',ikinci:r.bitti?(r.iki?DB[r.iki].ad:'Belirgin değil'):'',netlik:r.bitti?r.net:'',
    butce:r.bitti?r.butce[0]:'',tanima:r.bitti?r.tanima:'',kisiNotu:k?notu:'',takvim:k?(tk?'Evet':'Hayır'):'',randevu:olay=='randevu'||olay=='gorusmeci'?'Evet':k?'Hayır':'',teshis:'',not:'',
-   soru:r.iz.length,...Object.fromEntries(Array.from({length:10},(_,i)=>['c'+(i+1),c[i]||''])),kaynak:kaynak(),gorusmeci:rnd?KISI[rnd.kim]?.ad||'':k&&!tk?'Yasemin':'',gorusmeZamani:rnd?zamanYaz(rnd.zaman):''};
+   soru:r.iz.length,...Object.fromEntries(Array.from({length:10},(_,i)=>['c'+(i+1),c[i]||''])),kaynak:kaynak()+', sürüm: mor',gorusmeci:rnd?KISI[rnd.kim]?.ad||'':k&&!tk?'Yasemin':'',gorusmeZamani:rnd?zamanYaz(rnd.zaman):''};
 }
 function yolla(olay,r){if(!AYAR.webhook||AYAR.onizleme)return;try{fetch(AYAR.webhook,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({olay,...paket(r,kisi,olay)})}).catch(()=>{})}catch{}}
 
