@@ -29,7 +29,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 (function(){var q=new URLSearchParams(location.search);if(!q.get('assigned_to')&&!q.get('invitee_uuid'))return;try{if(self!==top){top.location.replace(location.href);return}}catch(e){}try{sessionStorage.setItem('roasell-randevu',JSON.stringify({kim:q.get('assigned_to'),zaman:q.get('event_start_time'),ad:q.get('invitee_full_name')||q.get('invitee_first_name')}))}catch(e){}history.replaceState(null,'',location.pathname)})();
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','170135295273206');fbq('track','PageView');
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109599095','ym');
+ym(109599095,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
 </script>
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:description" content="E-ticarette seni en çok yavaşlatan noktayı gör, ücretsiz görüşmeni ayır.">
+<meta property="og:image" content="https://roasellrandevu.com/lp/v/1195627606.jpg">
 </head>
 <body>
 
@@ -130,7 +135,7 @@ form input[aria-invalid=true]{border-color:light-dark(#c2185b,#ff8ab5)}
 .gor .tamam{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #ffffff3d;padding-bottom:16px}
 .gor .tamam b{font-size:clamp(21px,2.2vw,27px);font-weight:800;letter-spacing:-.02em}.gor .tamam span{font-weight:700;color:#ddd7ff}
 .sahne{border-radius:999px 999px 28px 28px;overflow:hidden;max-width:400px;width:100%;justify-self:center}
-.sahne[data-kim=dilara]{background:#b7abfa}.sahne[data-kim=mehmet]{background:var(--nane)}
+.sahne[data-kim=dilara]{background:#b7abfa}.sahne[data-kim=mehmet]{background:var(--nane)}.sahne[data-kim=yasemin]{background:#ffd9a3}
 .gor .kim{margin:0 0 2px;font-weight:700;color:#ddd7ff}
 .gor h1{font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1;margin-bottom:18px}
 .balon{background:#fff;color:#16123a;border-radius:22px;padding:clamp(18px,2.4vw,30px);position:relative;font-size:18px;font-weight:600;line-height:1.45}
@@ -161,6 +166,11 @@ form input[aria-invalid=true]{border-color:light-dark(#c2185b,#ff8ab5)}
 </style>
 <style>
 #tkv{background:var(--soft)}#tkv iframe{display:block;width:100%;height:720px;border:0;border-radius:20px;background:#fff}
+.gsec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gsec button{display:grid;gap:4px;align-content:center;justify-items:start;text-align:left;min-height:132px;padding:20px 22px;border:2px solid var(--line);border-radius:20px;background:#fff;color:var(--ink)}.gsec b{font-size:26px;line-height:1.2}.gsec span{color:var(--mut)}.gsec em{font-style:normal;font-weight:700;color:var(--vurgu)}.gsec button:disabled{background:none;border-style:dashed;cursor:default}.gsec button:disabled :is(b,em){color:var(--mut)}
+.ssec{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}.ssec button{min-height:62px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:800;font-size:20px}
+@media(hover:hover){.gsec button:enabled:hover,.ssec button:hover{border-color:var(--vurgu)}}
+.gunk{max-width:760px}.gunk .ac{margin:0 0 20px;color:var(--mut)}.gunk .duz{margin-top:12px}.onz{padding:26px;border-radius:20px;background:#fff;display:grid;gap:14px;justify-items:start}.onz p{margin:0}
+@media(max-width:420px){.gsec button{padding:16px;min-height:124px}.gsec b{font-size:23px}.gsec span{font-size:15px}}
 .otk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.otk>div{display:grid;gap:8px;align-content:start}.otk button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700}.otk button:hover{border-color:var(--vurgu)}
 #alt h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;max-width:20ch}
 #alt .ac{color:var(--mut);margin:8px 0 22px;max-width:62ch}
@@ -232,6 +242,7 @@ const AYAR={
   kvkk:'',              // aydınlatma metni linki
   karsilama:true,       // yükleme + Dilara / Mehmet ekranları
   takvimSiniri:1001,    // 1.000 $ üstü takvime, 1.000 $ ve altı arama listesine gider
+  gunSor:true,          // takvimden önce Bugün / Yarın sorusu; saatler gelmezse tam takvim açılır
   sheet:'1yCqxSLVSE2cI4bV1TlpLaE7ajtIaH2gsIm-rov4Qkdg'
 };
 </script>
@@ -393,7 +404,10 @@ function boru(puan,hat,dol,yatay,sonuc){
   return `<svg viewBox="0 0 ${yatay?L+' 120':'120 '+L}" ${yatay?'preserveAspectRatio="none"':''} ${sonuc?`height="${L}"`:''}><defs><clipPath id="${id}"><rect width="${yatay?D:120}" height="${yatay?120:D}"/></clipPath></defs><path d="${yol(g,R,R)}" fill="#ffffff2e"/><path clip-path="url(#${id})" d="${yol(ic,R-5,p>=0?Math.min(R,g[p])-5:R-5)}" fill="#2ee6a8"/></svg>`;
 }
 
-function iz(ad,v){try{window.dataLayer?.push({event:ad,...v});window.fbq?.('trackCustom',ad,v)}catch{}}
+/* ölçüm: /lpa /lpb /lpc sayfalarıyla (lp.js) aynı olay adları, sayfa adı "qa" */
+function hedef(n){try{window.ym?.(109599095,'reachGoal',n)}catch{}}
+function fb(ev,ozel){try{window.fbq?.(ozel?'trackCustom':'track',ev,{content_name:'qa'},{eventID:ev.toLowerCase()+'-'+Date.now()+'-'+Math.random().toString(16).slice(2)})}catch{}}
+function randevuOlcum(){hedef('lp_randevu');hedef('qa_randevu');fb('Schedule')}
 function sakla(){try{localStorage.setItem('roasell-darbogaz',JSON.stringify({no,a,notu}))}catch{}}
 
 /* Bar: ilk cevaplarda hızlı dolar, sona doğru yavaşlar. Süre yazıları şıklı adımları kapsar (adım başına ~5 sn). */
@@ -402,8 +416,8 @@ const sure=n=>n==0?'Ortalama 1 dakika sürer':n<6?'1 dakikadan az kaldı':n<9?'3
 function ciz(odak){
   const r=oynat(a),bit=ekran=='sonuc'&&r.bitti||ekran!='soru'&&ekran!='sonuc';
   $('test').hidden=bit;$('sonuc').hidden=!bit;$('alt').hidden=$('ayak').hidden=!bit;
-  if(bit&&ekran!='sonuc'&&ekran!='randevu'){$('alt').hidden=true;const el=$('sonuc');$('ayak').hidden=ekran!='esles';
-    if(ekran=='yukle')yukleCiz(el,()=>{ekran='esles';ciz(true)});else if(ekran=='esles')eslesCiz(el,{r,ad:kisi?.ad});else takvimCiz(el);if(odak)scrollTo(0,0);return}
+  if(bit&&ekran!='sonuc'&&ekran!='randevu'){$('alt').hidden=true;const el=$('sonuc');$('ayak').hidden=ekran!='esles'&&ekran!='arama';
+    if(ekran=='yukle')yukleCiz(el,()=>{ekran=r.butce[1]>=AYAR.takvimSiniri?'esles':'arama';ciz(true)});else if(ekran=='arama')aramaCiz(el,{r,ad:kisi?.ad,tel:kisi?.tel});else if(ekran=='esles')eslesCiz(el,{r,ad:kisi?.ad});else takvimCiz(el);if(odak)scrollTo(0,0);return}
   if(ekran=='randevu'){$('alt').hidden=true;gorusCiz($('sonuc'),{kim:AYAR.karsilama?rnd?.kim:'',r,ad:kisi?.ad||rnd?.ad,zaman:rnd?.zaman});if(odak)scrollTo(0,0);return}
   if(bit){sonucCiz(r);if(odak)scrollTo(0,0);return}
   const son=r.bitti&&notGecti,n=a.length,yz=son?98:r.bitti?95:DOLU[n];
@@ -413,10 +427,10 @@ function ciz(odak){
   const geri=n?`<button type="button" class="duz" id="geri">← Geri</button>`:'';
   const kur=(sol,sag)=>`<div class="gir adim"><div>${sol}</div><div class="sag">${sag}${geri}</div></div>`;
   if(r.bitti&&!notGecti)$('alan').innerHTML=kur(`<h2 tabindex="-1" id="qb" class="uz">${NOT_S}</h2><p class="alt">Boş bırakıp geçebilirsin.</p>`,
-    `<form id="nfrm"><label class="a" for="fNot">Notun<textarea id="fNot" rows="5" maxlength="1000" placeholder="Örneğin ne sattığın, nerede takıldığın, hedefin">${esc(notu)}</textarea></label><button class="dgm">Devam et</button></form>`);
+    `<form id="nfrm"><label class="a" for="fNot">Notun<textarea class="ym-disable-keys" id="fNot" rows="5" maxlength="1000" placeholder="Örneğin ne sattığın, nerede takıldığın, hedefin">${esc(notu)}</textarea></label><button class="dgm">Devam et</button></form>`);
   else if(r.bitti)$('alan').innerHTML=kur(`<h2 tabindex="-1" id="qb">Darboğazın belli oldu</h2><p class="alt">Sonucunu görmek için bilgilerini yaz.</p>`,
-    `<form id="frm" novalidate><label class="a" for="fAd">Ad soyad<input id="fAd" autocomplete="name" value="${esc(taslak.ad)}"></label>
-    <label class="a" for="fTel">Telefon<input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" value="${esc(taslak.tel)}"></label>
+    `<form id="frm" novalidate><label class="a" for="fAd">Ad soyad<input class="ym-disable-keys" id="fAd" autocomplete="name" value="${esc(taslak.ad)}"></label>
+    <label class="a" for="fTel">Telefon<input class="ym-disable-keys" id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" value="${esc(taslak.tel)}"></label>
     <p class="hata" id="hata" role="alert"></p><button class="dgm" id="gon">Sonucumu göster</button>${AYAR.kvkk?`<a class="kvkk" href="${esc(AYAR.kvkk)}" target="_blank" rel="noopener">Kişisel verilerin hakkında aydınlatma metni</a>`:''}</form>`);
   else $('alan').innerHTML=kur(`<h2 tabindex="-1" id="qb">${esc(r.q.s)}</h2>${r.q.a?`<p class="alt">${esc(r.q.a)}</p>`:''}`,
     `<div class="sik" role="group" aria-labelledby="qb">${r.q.o.map((o,i)=>`<button type="button" data-i="${i}" class="${eski[n]===i?'sec':''}">${esc(o[0])}</button>`).join('')}</div>`);
@@ -426,10 +440,10 @@ function sec(i){
   if(kilit)return;const b=$('alan').querySelector(`[data-i="${i}"]`);if(!b)return;kilit=true;
   $('alan').querySelectorAll('.sec').forEach(x=>x.classList.remove('sec'));b.classList.add('sec');
   const n=a.length;if(eski[n]!==i)eski=eski.slice(0,n);eski[n]=i;
-  setTimeout(()=>{a.push(i);kilit=false;sakla();iz('DarbogazSoru',{soru:n+1});yolla('adim',oynat(a));ciz(true)},170);
+  setTimeout(()=>{a.push(i);kilit=false;sakla();if(n==0)hedef('qa_basla');if(n==10)hedef('qa_bitti');yolla('adim',oynat(a));ciz(true)},170);
 }
-const takvimUrl=()=>{const u=new URL(AYAR.takvim);u.searchParams.set('embed_type','Inline');u.searchParams.set('embed_domain',location.hostname);if(kisi){u.searchParams.set('name',kisi.ad);const t=kisi.tel.replace(/\D/g,'').replace(/^00/,'');u.searchParams.set('a1','+'+(t[0]=='0'?'90'+t.slice(1):t.length==10?'90'+t:t))}return u.href};
-function kaynak(){const u=[];try{new URLSearchParams(location.search).forEach((v,x)=>{if(/^utm_/.test(x))u.push(x.slice(4)+': '+v.slice(0,80))})}catch{}return u.join(', ')||(AYAR.onizleme?'Önizleme':'Doğrudan')}
+const takvimUrl=adres=>{const u=new URL(/^https:\/\/calendly\.com\//.test(adres||'')?adres:AYAR.takvim);u.searchParams.set('embed_type','Inline');u.searchParams.set('embed_domain',location.hostname);u.searchParams.set('hide_gdpr_banner','1');u.searchParams.set('primary_color','4b2ee0');const q=new URLSearchParams(location.search);u.searchParams.set('utm_source',q.get('utm_source')||'roasellrandevu');u.searchParams.set('utm_medium',q.get('utm_medium')||'lp');u.searchParams.set('utm_campaign','qa');if(q.get('utm_content'))u.searchParams.set('utm_content',q.get('utm_content'));if(kisi){u.searchParams.set('name',kisi.ad);const t=kisi.tel.replace(/\D/g,'').replace(/^00/,'');u.searchParams.set('a1','+'+(t[0]=='0'?'90'+t.slice(1):t.length==10?'90'+t:t))}return u.href};
+function kaynak(){const u=[];try{new URLSearchParams(location.search).forEach((v,x)=>{if(/^utm_/.test(x))u.push(x.slice(4)+': '+v.slice(0,80))});if(!u.length&&new URLSearchParams(location.search).get('fbclid'))u.push('Meta (utm yok)')}catch{}return u.join(', ')||(AYAR.onizleme?'Önizleme':'Doğrudan')}
 /* Sheet sütunlarıyla aynı sıra; Apps Script de bu alan adlarını kullanır */
 function paket(r,k,olay){
   const tk=r.bitti&&r.butce[1]>=AYAR.takvimSiniri,c=r.iz.map(x=>x.s+' → '+x.c);
@@ -438,7 +452,7 @@ function paket(r,k,olay){
    durum:olay=='randevu'||olay=='gorusmeci'?'Randevu aldı':k?(tk?'Takvime yönlendi':'Aranacak'):r.bitti?'Bilgi bırakmadı':'Yarıda bıraktı',
    darbogaz:r.bitti?DB[r.bir].ad:'',kok:r.bitti?r.kok:'',ikinci:r.bitti?(r.iki?DB[r.iki].ad:'Belirgin değil'):'',netlik:r.bitti?r.net:'',
    butce:r.bitti?r.butce[0]:'',tanima:r.bitti?r.tanima:'',kisiNotu:k?notu:'',takvim:k?(tk?'Evet':'Hayır'):'',randevu:olay=='randevu'||olay=='gorusmeci'?'Evet':k?'Hayır':'',teshis:'',not:'',
-   soru:r.iz.length,...Object.fromEntries(Array.from({length:10},(_,i)=>['c'+(i+1),c[i]||''])),kaynak:kaynak(),gorusmeci:rnd?KISI[rnd.kim]?.ad||'':'',gorusmeZamani:rnd?zamanYaz(rnd.zaman):''};
+   soru:r.iz.length,...Object.fromEntries(Array.from({length:10},(_,i)=>['c'+(i+1),c[i]||''])),kaynak:kaynak(),gorusmeci:rnd?KISI[rnd.kim]?.ad||'':k&&!tk?'Yasemin':'',gorusmeZamani:rnd?zamanYaz(rnd.zaman):''};
 }
 function yolla(olay,r){if(!AYAR.webhook||AYAR.onizleme)return;try{fetch(AYAR.webhook,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({olay,...paket(r,kisi,olay)})}).catch(()=>{})}catch{}}
 
@@ -454,11 +468,14 @@ async function gonder(e){
     try{const y=await fetch(AYAR.webhook,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({olay:'form',...paket(r,k,'form')})});if(!(await y.json()).ok)throw 0}
     catch{h.textContent='Bağlantı kurulamadı, bilgilerin gönderilmedi. Tekrar dene.';$('gon').disabled=false;$('gon').textContent='Tekrar gönder';return}}
   else testYaz(paket(r,k,'form'));
-  kisi=k;ekran=AYAR.karsilama&&r.butce[1]>=AYAR.takvimSiniri?'yukle':'sonuc';iz('DarbogazSonuc',{darbogaz:r.bir});try{window.fbq?.('track','Lead')}catch{}
+  kisi=k;const tk=r.butce[1]>=AYAR.takvimSiniri;if(tk)saatGetir();ekran=AYAR.karsilama?'yukle':'sonuc';
+  hedef('lp_form');hedef('qa_form');fb('Lead');
+  if(tk){hedef('lp_nitelikli');fb('SubmitApplication');fb('NitelikliLead',1)} // 1.001 $ ve üzeri, /lpa /lpb /lpc ile aynı kural
   ciz(true);
 }
 /* ---- Dilara ve Mehmet: kendi yüz hatlarına göre çizilmiş animasyonlu avatarlar ---- */
 function avatar(kim){
+  if(kim=='yasemin')return yaseminCiz();
   const d=kim=='dilara',ten=d?'#ecb48e':'#e2ab85',golge=d?'#cf8b66':'#c0845d',sac=d?'#1e1516':'#241914',kol=d?'#cfe8df':'#5e4336',man=d?'#a5cfc2':'#443026',y0=d?181:187,L=d?167:164,R=d?233:236;
   const goz=x=>`<g class="goz"><ellipse cx="${x}" cy="${y0}" rx="14" ry="${d?13:12}" fill="#fff"/><circle class="iris" cx="${x}" cy="${y0+1}" r="8.500" fill="#4a2b1b"/><circle class="iris" cx="${x}" cy="${y0+1}" r="4.500" fill="#120b08"/><circle class="iris" cx="${x+3}" cy="${y0-3}" r="2.800" fill="#fff"/><path d="M${x-16} ${y0-3}Q${x} ${y0-(d?19:16)} ${x+16} ${y0-3}" fill="none" stroke="${sac}" stroke-width="${d?5:3.5}" stroke-linecap="round"/>${d?`<path d="M${x<200?x-15:x+15} ${y0-4}l${x<200?-7:7} -6" stroke="${sac}" stroke-width="4" stroke-linecap="round"/>`:''}</g>`;
   const cam=x=>d?`<path transform="translate(${x} 182)" d="M-19 -23L18 -23Q24 -22 27 -14L29 2Q28 10 21 18Q14 26 2 26L-3 26Q-15 26 -21 18Q-28 10 -29 2L-27 -14Q-24 -22 -19 -23Z" fill="#17402c" fill-opacity=".34" stroke="#c79a3e" stroke-width="4"/><path d="M${x-15} 199L${x+3} 165" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`
@@ -482,7 +499,7 @@ function avatar(kim){
   const on=d?`<path d="M126 196C110 112 150 64 234 68C216 100 170 110 146 140C134 156 129 174 126 196Z" fill="${sac}"/><path d="M230 68C274 72 298 120 280 196C278 162 266 132 246 108C236 96 231 84 230 68Z" fill="${sac}"/><path d="M222 74C188 90 154 104 136 146M206 72C174 80 144 96 128 132" fill="none" stroke="#4a3535" stroke-width="4" stroke-linecap="round"/>`
    :`<path d="M112 146C105 82 150 50 202 50C256 50 297 84 290 146C262 126 236 118 200 118C164 118 138 126 112 146Z" fill="#e9dfc6"/><path d="M200 52C196 74 196 96 199 118M150 64C138 84 132 106 134 130M252 64C264 84 270 106 268 130" fill="none" stroke="#cfc19d" stroke-width="3.500"/><circle cx="200" cy="51" r="6" fill="#d9cca9"/><path d="M102 150C120 108 166 100 202 101C244 102 284 114 300 152C303 163 293 168 284 161C262 144 232 137 200 137C168 137 142 145 118 162C109 168 98 162 102 150Z" fill="#ded1b1"/><path d="M112 156C138 134 168 127 200 127C234 127 264 134 290 156" fill="none" stroke="#c3b48d" stroke-width="3"/>`;
   const sakal=d?'':`<path d="M121 198C124 262 158 298 200 298C242 298 276 262 279 198C274 222 264 238 248 239C240 226 218 220 200 225C182 220 160 226 152 239C136 238 126 222 121 198Z" fill="${sac}"/><path d="M184 266Q200 272 216 266L212 272Q200 277 188 272Z" fill="${ten}" opacity=".55"/>`;
-  const el=`<g class="kol"><g transform="translate(-26 0)"><path d="M306 446C318 402 326 366 330 330L372 334C376 372 382 408 392 446Z" fill="${d?kol:'url(#kadife)'}"/><path d="M328 336L332 318L372 320L374 340Z" fill="${man}"/><g fill="${ten}"><path d="M330 322C322 296 324 276 334 266L374 266C384 280 382 300 374 324Z"/><rect x="329" y="222" width="13" height="56" rx="6.500" transform="rotate(-8 335 278)"/><rect x="342" y="212" width="13" height="64" rx="6.500" transform="rotate(-2 348 276)"/><rect x="355" y="215" width="13" height="62" rx="6.500" transform="rotate(5 361 277)"/><rect x="367" y="228" width="12" height="52" rx="6" transform="rotate(14 373 280)"/><path d="M332 304C318 298 306 286 301 272C298 262 310 258 315 266C321 277 330 283 340 286Z"/></g><path d="M340 292Q354 302 368 292" fill="none" stroke="${golge}" stroke-width="3.500" stroke-linecap="round"/></g></g>`;
+  const el=elCiz(d?kol:'url(#kadife)',man,ten,golge);
   return `<svg class="av" viewBox="0 0 400 440" role="img" aria-label="${d?'Dilara':'Mehmet'} çizim avatarı"><g class="govde"><g class="bas0">${arka}</g>
    <path d="M168 246L168 322C168 346 232 346 232 322L232 246Z" fill="${golge}"/>${giysi}
    <g class="bas0">${kuyruk}<ellipse cx="123" cy="194" rx="12" ry="19" fill="${ten}"/><ellipse cx="277" cy="194" rx="12" ry="19" fill="${ten}"/>${d?'<circle cx="122" cy="215" r="5" fill="#ffe08a"/><circle cx="278" cy="215" r="5" fill="#ffe08a"/>':`<path d="M115 188C111 160 116 142 126 134L136 190ZM285 188C289 160 284 142 274 134L264 190Z" fill="${sac}"/>`}
@@ -490,6 +507,26 @@ function avatar(kim){
    ${d?'<ellipse cx="146" cy="220" rx="14" ry="8" fill="#e2725b" opacity=".4"/><ellipse cx="254" cy="220" rx="14" ry="8" fill="#e2725b" opacity=".4"/>':''}
    ${goz(L)}${goz(R)}<path d="M201 ${d?190:196}Q211 ${d?208:213} 203 ${d?213:217}Q198 ${d?216:220} 191 ${d?213:217}" fill="none" stroke="${golge}" stroke-width="4.500" stroke-linecap="round"/>
    <g class="kas"><path d="${d?'M143 151Q164 136 189 149M211 149Q236 136 257 151':'M138 158Q160 148 186 156M214 156Q240 148 262 158'}" fill="none" stroke="${sac}" stroke-width="${d?8:9}" stroke-linecap="round"/></g>${gozluk}${agiz}${on}</g></g>${el}</svg>`;
+}
+const elCiz=(kumas,man,ten,golge)=>`<g class="kol"><g transform="translate(-26 0)"><path d="M306 446C318 402 326 366 330 330L372 334C376 372 382 408 392 446Z" fill="${kumas}"/><path d="M328 336L332 318L372 320L374 340Z" fill="${man}"/><g fill="${ten}"><path d="M330 322C322 296 324 276 334 266L374 266C384 280 382 300 374 324Z"/><rect x="329" y="222" width="13" height="56" rx="6.500" transform="rotate(-8 335 278)"/><rect x="342" y="212" width="13" height="64" rx="6.500" transform="rotate(-2 348 276)"/><rect x="355" y="215" width="13" height="62" rx="6.500" transform="rotate(5 361 277)"/><rect x="367" y="228" width="12" height="52" rx="6" transform="rotate(14 373 280)"/><path d="M332 304C318 298 306 286 301 272C298 262 310 258 315 266C321 277 330 283 340 286Z"/></g><path d="M340 292Q354 302 368 292" fill="none" stroke="${golge}" stroke-width="3.500" stroke-linecap="round"/></g></g>`;
+/* Yasemin: arama ekibi, kulaklıklı */
+function yaseminCiz(){
+  const ten='#f2c4a0',golge='#d99b74',sac='#7b3f20',acik='#a55d33',kum='#6a4bd8',man='#4f34b3';
+  const goz=x=>`<g class="goz"><ellipse cx="${x}" cy="182" rx="15" ry="15" fill="#fff"/><circle class="iris" cx="${x}" cy="183" r="9.500" fill="#4f7a4a"/><circle class="iris" cx="${x}" cy="183" r="5" fill="#120b08"/><circle class="iris" cx="${x+3.5}" cy="179" r="3" fill="#fff"/><path d="M${x-17} 178Q${x} 160 ${x+17} 178" fill="none" stroke="#3a1f12" stroke-width="5" stroke-linecap="round"/><path d="M${x<200?x-16:x+16} 177l${x<200?-7:7} -6" stroke="#3a1f12" stroke-width="4" stroke-linecap="round"/></g>`;
+  return `<svg class="av" viewBox="0 0 400 440" role="img" aria-label="Yasemin çizim avatarı"><g class="govde"><g class="bas0">
+   <path d="M98 206C82 96 140 42 202 44C266 46 320 98 302 206C312 226 316 250 306 274C300 292 280 298 264 290C250 300 236 296 230 286L170 286C162 298 148 300 136 290C118 298 100 290 94 272C86 248 90 226 98 206Z" fill="${sac}"/><path d="M104 214C96 240 98 262 112 276M296 214C304 240 302 262 288 276M126 236C120 256 124 270 134 280M274 236C280 256 276 270 266 280" fill="none" stroke="${acik}" stroke-width="6" stroke-linecap="round"/></g>
+   <path d="M168 246L168 322C168 342 232 342 232 322L232 246Z" fill="${golge}"/><path d="M146 326Q200 300 254 326L240 366Q200 402 160 366Z" fill="${ten}"/>
+   <path d="M24 440C28 368 76 338 148 324Q160 372 200 378Q240 372 252 324C324 338 372 368 376 440Z" fill="${kum}"/><path d="M148 324Q158 384 200 390Q242 384 252 324" fill="none" stroke="${man}" stroke-width="9" stroke-linecap="round"/><path d="M168 340Q200 362 232 340" fill="none" stroke="#e9b84a" stroke-width="3"/><circle cx="200" cy="354" r="6" fill="#e9b84a"/>
+   <g class="bas0"><ellipse cx="123" cy="192" rx="12" ry="18" fill="${ten}"/><ellipse cx="277" cy="192" rx="12" ry="18" fill="${ten}"/>
+   <path d="M124 172C124 104 158 84 200 84C242 84 276 104 276 172C276 238 242 284 200 284C158 284 124 238 124 172Z" fill="${ten}"/>
+   <ellipse cx="148" cy="218" rx="15" ry="9" fill="#ef8b7a" opacity=".5"/><ellipse cx="252" cy="218" rx="15" ry="9" fill="#ef8b7a" opacity=".5"/>
+   <g fill="#d99b74"><circle cx="184" cy="206" r="1.800"/><circle cx="178" cy="212" r="1.800"/><circle cx="217" cy="206" r="1.800"/><circle cx="223" cy="212" r="1.800"/></g>
+   ${goz(168)}${goz(232)}<g class="kas"><path d="M149 152Q167 141 186 150M214 150Q233 141 251 152" fill="none" stroke="#5a2d17" stroke-width="6" stroke-linecap="round"/></g>
+   <path d="M201 190Q209 206 203 211Q198 214 192 211" fill="none" stroke="${golge}" stroke-width="4.500" stroke-linecap="round"/>
+   <g class="gul"><path d="M170 231Q200 240 230 231Q222 259 200 259Q178 259 170 231Z" fill="#7a1f33"/><path d="M175 234Q200 242 225 234L222 242Q200 248 178 242Z" fill="#fff"/><path d="M170 231Q200 240 230 231Q222 259 200 259Q178 259 170 231Z" fill="none" stroke="#d0566f" stroke-width="5" stroke-linejoin="round"/></g>
+   <g class="k1"><ellipse cx="200" cy="243" rx="15" ry="12" fill="#6d1b2b" stroke="#d0566f" stroke-width="5"/><ellipse cx="200" cy="250" rx="8" ry="4" fill="#e0707c"/></g><g class="k2"><path d="M178 239Q200 233 222 239Q200 252 178 239Z" fill="#6d1b2b" stroke="#d0566f" stroke-width="5" stroke-linejoin="round"/></g>
+   <path d="M120 176C112 108 146 66 202 66C258 66 290 108 280 176C274 152 262 138 248 130C232 142 212 144 196 134C176 148 154 146 142 138C132 146 124 158 120 176Z" fill="${sac}"/><path d="M196 134C200 112 194 96 180 82M248 130C246 112 236 98 222 88M142 138C142 118 148 104 160 92" fill="none" stroke="${acik}" stroke-width="5" stroke-linecap="round"/>
+   <path d="M116 186C102 82 152 40 202 40C252 40 298 82 284 186" fill="none" stroke="#1b1640" stroke-width="11" stroke-linecap="round"/><rect x="101" y="166" width="26" height="50" rx="12" fill="#1b1640"/><rect x="273" y="166" width="26" height="50" rx="12" fill="#1b1640"/><rect x="107" y="176" width="9" height="30" rx="4.500" fill="#2ee6a8"/><rect x="284" y="176" width="9" height="30" rx="4.500" fill="#2ee6a8"/><path d="M112 214C112 250 134 266 158 264" fill="none" stroke="#1b1640" stroke-width="6" stroke-linecap="round"/><rect x="152" y="257" width="22" height="14" rx="7" fill="#1b1640"/></g></g>${elCiz(kum,man,ten,golge)}</svg>`;
 }
 
 /* ---- Randevu sonrası: görüşmeden sonra kişinin elinde ne olacak ---- */
@@ -509,11 +546,30 @@ nakit:[['30 günlük giriş çıkışını tek tabloda göreceksin.','Paranın e
 ekip:[['Önce hangi işi devredeceğini bileceksin.','O iş için nasıl birini arayacağın belli olacak.','Devrederken kullanacağın basit iş tarifin olacak.'],'Bir haftada yaptığın işleri kabaca not al.'],
 bagimlilik:[['Kendi sitende hangi ürünle başlayacağını bileceksin.','Trendyol satışını bozmadan ikinci kanala geçiş sıran olacak.','Sitene ilk ziyaretçiyi nereden getireceğin belli olacak.'],"Trendyol'da en çok kâr bırakan üç ürününü not al."],
 olcek:[['Büyümenin nerede durduğunu rakamla göreceksin.','Yeni kreatif, ürün ya da pazardan önce hangisinin geldiğini bileceksin.','90 günlük büyüme sıran elinde olacak.'],'Son 90 günün ciro ve reklam harcamasını not al.']};
+/* telefon görüşmesi için, ekran paylaşımı gerektirmeyen karşılıklar */
+const TEL={
+karar:[['En fazla kaç lira riske gireceğini bileceksin.','İlk 30 gününde neyi önce yapacağın belli olacak.','Başlayıp başlamamaya net karar vereceksin.'],'Ayırabileceğin parayı ve haftalık saatini düşün.'],
+yon:[['Sana uygun satış modelini bileceksin.','İlk dört adımının sırası belli olacak.','Haftalık saatine göre ne kadar sürede başlayabileceğini göreceksin.'],'Haftada kaç saat ayırabileceğini düşün.'],
+urun:[['Bir ürünü satışa çıkmadan nasıl eleyeceğini bileceksin.','Elindeki fikirlerden hangisini bırakacağın belli olacak.','Önce hangi ürün tipini deneyeceğini bileceksin.'],'Beğendiğin iki üç ürünü not al.'],
+tedarik:[['Tedarikçini neye göre seçeceğini bileceksin.','Yedek tedarikçiyi nerede arayacağın belli olacak.','Kaç adet stok tutacağını nasıl hesaplayacağını bileceksin.'],'Çalıştığın tedarikçinin fiyatını ve teslim süresini not al.'],
+'sifir.tedarik':[['Tedarikçini neye göre seçeceğini bileceksin.','Güvenilir tedarikçiyi nerede arayacağın belli olacak.','İlk siparişi kaç adetle vermen gerektiğini bileceksin.'],'Aklındaki ürünü not al.'],
+kurulum:[['Şirketi ne zaman kurman gerektiğini bileceksin.','Ödeme, kargo ve iadeyi hangi sırayla kuracağın belli olacak.','Mağazanı açmak için neyin eksik olduğunu bileceksin.'],'Mağazan için bugüne kadar ne yaptığını not al.'],
+reklam:[['Reklamında önce neye bakman gerektiğini bileceksin.','Deneyeceğin ilk kreatif fikri belli olacak.','Günlük bütçeni neye göre ayarlayacağını bileceksin.'],'Son reklamlarının harcamasını ve satış sayısını not al.'],
+'sifir.reklam':[['Reklama hangi adımla başlayacağını bileceksin.','Deneyeceğin ilk kreatif fikri belli olacak.','Günlük bütçeni neye göre ayarlayacağını bileceksin.'],'Beğendiğin iki üç reklamı not al.'],
+donusum:[['Müşterinin hangi adımda çıktığını nasıl bulacağını bileceksin.','Ürün sayfanda önce neyi değiştireceğin belli olacak.','Önce sayfaya mı ödemeye mi bakacağını bileceksin.'],'En çok ziyaret alan ürününü not al.'],
+gorunurluk:[["Öne çıkaracağın tek ürün belli olacak.",'Listelemende önce neyi düzelteceğini bileceksin.','Yorum, puan ve reklamdan hangisinin önce geldiğini bileceksin.'],'En iyi üç ürününü not al.'],
+kar:[['Bir siparişten cebine kaç lira kaldığını nasıl hesaplayacağını bileceksin.','Kârını en çok yiyen kalem belli olacak.','Fiyat, paket ya da maliyette ilk hamleni bileceksin.'],'En çok satan ürününün alış, kargo ve reklam maliyetini not al.'],
+nakit:[['Paranın en uzun nerede beklediğini bileceksin.','Önce hangi ödemeyi düzene sokacağın belli olacak.','Stok ve reklam ödemelerini hangi sıraya koyacağını bileceksin.'],'Bu ayki ödemelerini ve tahsilat tarihlerini not al.'],
+ekip:[['Önce hangi işi devredeceğini bileceksin.','O iş için nasıl birini arayacağın belli olacak.','İşi devrederken neyi anlatman gerektiğini bileceksin.'],'Bir haftada yaptığın işleri kabaca not al.'],
+bagimlilik:[['Kendi sitende hangi ürünle başlayacağını bileceksin.','Trendyol satışını bozmadan ikinci kanala nasıl geçeceğin belli olacak.','Sitene ilk ziyaretçiyi nereden getireceğini bileceksin.'],"Trendyol'da en çok kâr bırakan üç ürününü not al."],
+olcek:[['Büyümenin nerede durduğunu bileceksin.','Yeni kreatif, ürün ya da pazardan önce hangisinin geldiği belli olacak.','Önümüzdeki ay atacağın ilk adımı bileceksin.'],'Son 90 günün ciro ve reklam harcamasını not al.']};
 const DURUM={sifir:'Sıfırdan başlıyorsun, o yüzden temelden gideceğiz.',site:'Kendi siteni zaten döndürüyorsun, doğrudan rakamlarına bakacağız.',ty:"Trendyol'da satışın var, üzerine ne koyacağımıza bakacağız."};
 const KISI={dilara:{ad:'Dilara',selam:x=>`Merhaba${x}, ben Dilara. Görüşmeye cevaplarını okuyarak geleceğim.`,son:'Gelmeden önce: '},mehmet:{ad:'Mehmet',selam:x=>`Selam${x}, ben Mehmet. Görüşmede karşında ben olacağım, cevapların da önümde olacak.`,son:'Senden tek ricam: '}};
+KISI.yasemin={ad:'Yasemin'};
 const kimMi=t=>/mehmet/i.test(t||'')?'mehmet':/dilara/i.test(t||'')?'dilara':'';
 function zamanYaz(z){const m=String(z||'').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);if(!m)return'';return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+', '+m[4]+':'+m[5]}
 const ilkAd=t=>{const n=String(t||'').trim().split(/\s+/)[0];return n?n[0].toLocaleUpperCase('tr-TR')+n.slice(1):''};
+const TEL_IKON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg>';
 let soz=0;
 const bek=ms=>new Promise(o=>setTimeout(o,ms)),az=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const baslangic=r=>r.lider==r.bir?`“${r.iz[5].c}” demişsin. Oradan başlıyoruz.`:`Önce çözmek istediğin şey “${r.iz[7].c}”. Oradan başlıyoruz.`;
@@ -551,8 +607,43 @@ function eslesCiz(el,{r,ad}){
     <div class="cta"><button type="button" class="dgm" data-takvim>Ücretsiz 25 dakikalık görüşme planla</button></div>${AYAR.onizleme?`<small id="durum" role="status">${esc(durum)}</small>`:''}</div></div></div>`;
   anlat(el);
 }
-function takvimCiz(el){
-  el.innerHTML=`<div id="tkv" style="flex:1"><div class="kap"><button type="button" class="duz" data-geri>← Geri</button><h2 tabindex="-1">Sana uygun saati seç</h2>${AYAR.takvim&&!AYAR.onizleme?`<iframe title="Randevu takvimi" src="${esc(takvimUrl())}"></iframe>`:''}</div></div>`;
+/* bütçesi takvim sınırının altında kalanlar: Yasemin arar */
+function aramaCiz(el,{r,ad,tel}){
+  const x=ad?' '+ilkAd(ad):'',e=TEL[r.b+'.'+r.bir]||TEL[r.bir],t=String(tel||'').trim();
+  el.innerHTML=`<div class="gor"><div class="kap"><div class="tamam"><b>Darboğazın: ${esc(DB[r.bir].ad)}</b><span>Bilgilerin bize ulaştı</span></div>
+   ${sahneH('yasemin')}
+   <div class="bilgi"><p class="kim">Seni arayacak kişi:</p><h1 tabindex="-1">Yasemin</h1><div class="balon">
+    <p data-s>${esc(`Merhaba${x}, ben Yasemin. Seni ${t} numarasından arayacağım. Cevapların önümde olacak.`)}</p><p data-s>${esc(r.kok)} ${esc(baslangic(r))}</p>
+    <h2 data-s>Bu görüşmeden sonra</h2><ul>${e[0].map(s=>`<li data-s><span>${esc(s)}</span></li>`).join('')}</ul><p class="hz" data-s>Ben aramadan önce: ${esc(e[1])}</p></div>
+    ${AYAR.onizleme?`<small id="durum" role="status">${esc(durum)}</small>`:''}<button type="button" class="duz" data-tekrar>Baştan anlat</button></div>
+   <ul class="nots"><li>${TEL_IKON}<span>Görüşme telefonla yapılacak, kurulum ya da link gerekmiyor. Telefonunu yakınında tut, tanımadığın bir numaradan arayabiliriz.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4h13A1.500 1.500 0 0 1 20 5.500v9a1.500 1.500 0 0 1-1.500 1.500H10l-5 4v-4A1.500 1.500 0 0 1 4 14.500zM8 8.500h8M8 11.500h5"/></svg><span>Aradığımızda müsait olmazsan yeni bir zaman belirlemek için WhatsApp üzerinden mesaj göndereceğiz.</span></li></ul></div></div>`;
+  anlat(el);
+}
+/* Bugün ve yarının boş saatleri: [{gun:'2026-12-23',saatler:[{z:'2026-12-23T18:00',u:'https://calendly.com/…'}]}, …]. Gelmezse null döner, tam takvim açılır. */
+let saatler=null,saatAn=0;
+function saatGetir(){
+  if(saatler&&Date.now()-saatAn<120000)return saatler;saatAn=Date.now();
+  return saatler=(async()=>{if(!AYAR.gunSor)return null;
+    
+    try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000),y=await(await fetch(AYAR.webhook+'?saat=1',{signal:c.signal})).json();clearTimeout(t);return y.ok&&y.gunler?.length==2?y.gunler:null}catch{return null}})()}
+const gunYaz=g=>new Date(g+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
+const cerceve=u=>AYAR.takvim&&!AYAR.onizleme?`<iframe title="Randevu takvimi" src="${esc(takvimUrl(u))}"></iframe>`:'';
+async function takvimCiz(el,veri){
+  el.innerHTML='<div id="tkv" style="flex:1"><div class="kap"></div></div>';const w=el.querySelector('.kap'),AD=['Bugün','Yarın'];
+  const yaz=(h,ust)=>{w.innerHTML=(ust||'<button type="button" class="duz" data-geri>← Geri</button>')+h;w.querySelector('h2')?.focus({preventScroll:true});scrollTo(0,0)};
+  const don=x=>`<button type="button" class="duz" data-don="${x}">← Geri</button>`;
+  yaz('<h2 tabindex="-1">Boş saatlere bakıyoruz</h2>');
+  const G=await(veri||saatGetir());if(!w.isConnected)return;
+  const tam=(h,ust)=>yaz(`<h2 tabindex="-1">${h}</h2>${cerceve()||''}`,ust);
+  if(!G)return tam('Sana uygun saati seç');
+  if(!G.some(g=>g.saatler.length))return tam('Bugün ve yarın doldu, sana uygun günü seç');
+  const gun=()=>yaz(`<div class="gunk"><h2 tabindex="-1">Ne zaman müsaitsin?</h2><p class="ac">Görüşme 25 dakika sürüyor.</p><div class="gsec">${G.map((g,i)=>`<button type="button" data-gun="${i}" ${g.saatler.length?'':'disabled'}><b>${AD[i]}</b><span>${gunYaz(g.gun)}</span><em>${g.saatler.length?g.saatler.length+' boş saat':'Boş saat kalmadı'}</em></button>`).join('')}</div><button type="button" class="duz" data-baska>İki gün de bana uymuyor</button></div>`);
+  const saat=i=>yaz(`<div class="gunk"><h2 tabindex="-1">${AD[i]} saat kaçta?</h2><p class="ac">${gunYaz(G[i].gun)}, Türkiye saatiyle.</p><div class="ssec">${G[i].saatler.map((x,j)=>`<button type="button" data-saat="${i}.${j}">${x.z.slice(11,16)}</button>`).join('')}</div></div>`,don('gun'));
+  const onay=(i,j)=>{const x=G[i].saatler[j];yaz(`<h2 tabindex="-1">${AD[i]} ${x.z.slice(11,16)}, son adım</h2>${cerceve(x.u)||`<div class="onz"><p>Canlı sayfada burada Calendly’nin son formu açılır. Ad ve telefon dolu gelir; kişi e-postasını, yaşını ve ne iş yaptığını yazıp onaylar.</p><button type="button" class="dgm" data-z="${esc(x.z)}">Randevuyu onayla</button></div>`}`,don(i))};
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.gun)saat(+d.gun);else if(d.saat)onay(...d.saat.split('.').map(Number));else if(d.don)d.don=='gun'?gun():saat(+d.don);else if('baska'in d)tam('Sana uygun günü seç',don('gun'))});
+  gun();
 }
 function gorusCiz(el,{kim,r,ad,zaman}){
   const k=KISI[kim],x=ad?' '+ilkAd(ad):'',t=r?.bitti,e=t&&eldeKi(r),z=zamanYaz(zaman);
@@ -585,16 +676,19 @@ $('alan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('alan').addEventListener('submit',e=>{if(e.target.id!='nfrm')return gonder(e);e.preventDefault();notu=$('fNot').value.trim();notGecti=true;sakla();ciz(true)});
 $('alan').addEventListener('input',()=>{if($('fNot'))notu=$('fNot').value;if(!$('fAd'))return;taslak={ad:$('fAd').value,tel:$('fTel').value};$('hata').textContent='';document.querySelectorAll('#frm [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))});
 $('sonuc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='degis'){a=[];ekran='soru';notGecti=false;ciz(true)}});
-$('sonuc').addEventListener('click',e=>{if(e.target.closest('[data-tekrar]'))ciz();if(e.target.closest('[data-takvim]')){iz('TakvimAc',{});ekran='takvim';ciz(true)}if(e.target.closest('[data-geri]')){ekran='esles';ciz(true)}
+$('sonuc').addEventListener('click',e=>{if(e.target.closest('[data-tekrar]'))ciz();if(e.target.closest('[data-takvim]')){hedef('qa_takvim');ekran='takvim';ciz(true)}if(e.target.closest('[data-geri]')){ekran='esles';ciz(true)}
   });
 $('sonuc').addEventListener('click',e=>{if(e.target.closest('[data-tk]')){e.preventDefault();$('tkv').scrollIntoView({behavior:'smooth'})}});
-addEventListener('message',e=>{if(e.origin=='https://calendly.com'&&e.data?.event=='calendly.event_scheduled'&&kisi){rnd=null;yolla('randevu',oynat(a));try{window.fbq?.('track','Schedule')}catch{}setTimeout(()=>{rnd={kim:'',zaman:''};ekran='randevu';ciz(true)},7000)}}); // yönlendirme çalışmazsa genel onay ekranı
+let alindi=false;
+addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*calendly\.com$/.test(e.origin)||e.data?.event!='calendly.event_scheduled'||!kisi||alindi)return;alindi=true;
+  try{sessionStorage.setItem('roasell-olcum','1')}catch{}
+  randevuOlcum();rnd=null;yolla('randevu',oynat(a));setTimeout(()=>{rnd={kim:'',zaman:''};ekran='randevu';ciz(true)},7000)}); // yönlendirme çalışmazsa genel onay ekranı
 
 const gecerli=x=>{try{return Array.isArray(x)&&x.length<=11&&(oynat(x),true)}catch{return false}};
 function basla(d){
-  if(gecerli(d?.a)){a=d.a;no=d.no||'';notu=d.notu||'';notGecti=!!d.notGecti;kisi=d.kisi||null;taslak=d.taslak||{};rnd=d.rnd||null;ekran=kisi&&['sonuc','esles','takvim'].includes(d.ekran)?d.ekran:kisi&&d.ekran=='yukle'?'esles':d.ekran=='randevu'&&rnd?'randevu':'soru'}
+  if(gecerli(d?.a)){a=d.a;no=d.no||'';notu=d.notu||'';notGecti=!!d.notGecti;kisi=d.kisi||null;taslak=d.taslak||{};rnd=d.rnd||null;ekran=kisi&&['sonuc','esles','takvim','arama'].includes(d.ekran)?d.ekran:kisi&&d.ekran=='yukle'?(oynat(a).butce[1]>=AYAR.takvimSiniri?'esles':'arama'):d.ekran=='randevu'&&rnd?'randevu':'soru'}
   else try{const x=JSON.parse(localStorage.getItem('roasell-darbogaz')||'{}');if(gecerli(x.a)){a=x.a;no=x.no||'';notu=x.notu||''}}catch{}
-  /*CANLI*/if(!AYAR.onizleme)try{const y=JSON.parse(sessionStorage.getItem('roasell-randevu')||'null');if(y){rnd={kim:kimMi(y.kim),zaman:y.zaman,ad:y.ad};ekran='randevu';if(!y.yazildi&&no){yolla('gorusmeci',oynat(a));sessionStorage.setItem('roasell-randevu',JSON.stringify({...y,yazildi:1}))}}}catch{}/*CANLI SONU*/
+  /*CANLI*/if(!AYAR.onizleme)try{const y=JSON.parse(sessionStorage.getItem('roasell-randevu')||'null');if(y){rnd={kim:kimMi(y.kim),zaman:y.zaman,ad:y.ad};ekran='randevu';if(!y.yazildi){if(!sessionStorage.getItem('roasell-olcum'))randevuOlcum();sessionStorage.removeItem('roasell-olcum')}if(!y.yazildi&&no){yolla('gorusmeci',oynat(a));sessionStorage.setItem('roasell-randevu',JSON.stringify({...y,yazildi:1}))}}}catch{}/*CANLI SONU*/
   no=no||Math.random().toString(36).slice(2,8).toUpperCase();eski=[...a];ciz();
 }
 basla();
