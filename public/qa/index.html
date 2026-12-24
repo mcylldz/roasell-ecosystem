@@ -147,7 +147,7 @@ form input[aria-invalid=true]{border-color:light-dark(#c2185b,#ff8ab5)}
 .gor .tamam{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #ffffff3d;padding-bottom:16px}
 .gor .tamam b{font-size:clamp(21px,2.2vw,27px);font-weight:800;letter-spacing:-.02em}.gor .tamam span{font-weight:700;color:#ddd7ff}
 .sahne{border-radius:999px 999px 28px 28px;overflow:hidden;max-width:400px;width:100%;justify-self:center}
-.sahne[data-kim=dilara]{background:#b7abfa}.sahne[data-kim=mehmet]{background:var(--nane)}.sahne[data-kim=yasemin]{background:#ffd9a3}
+.sahne[data-kim=dilara]{background:#b7abfa}.sahne[data-kim=mehmet]{background:var(--nane)}
 .gor .kim{margin:0 0 2px;font-weight:700;color:#ddd7ff}
 .gor h1{font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1;margin-bottom:18px}
 .balon{background:#fff;color:#16123a;border-radius:22px;padding:clamp(18px,2.4vw,30px);position:relative;font-size:18px;font-weight:600;line-height:1.45}
@@ -485,7 +485,7 @@ function paket(r,k,olay){
    durum:olay=='randevu'||olay=='gorusmeci'?'Randevu aldı':k?(tk?'Takvime yönlendi':k.wa?'WhatsApp’tan yazılacak':'Aranacak'):r.bitti?'Bilgi bırakmadı':'Yarıda bıraktı',
    darbogaz:r.bitti?DB[r.bir].ad:'',kok:r.bitti?r.kok:'',ikinci:r.bitti?(r.iki?DB[r.iki].ad:'Belirgin değil'):'',netlik:r.bitti?r.net:'',
    butce:r.bitti?r.butce[0]:'',tanima:r.bitti?r.tanima:'',kisiNotu:k?notu:'',takvim:k?(tk?'Evet':'Hayır'):'',randevu:olay=='randevu'||olay=='gorusmeci'?'Evet':k?'Hayır':'',teshis:'',not:'',
-   soru:r.iz.length,...Object.fromEntries(Array.from({length:10},(_,i)=>['c'+(i+1),c[i]||''])),kaynak:kaynak()+', sürüm: mor',gorusmeci:rnd?KISI[rnd.kim]?.ad||'':k&&!tk?'Yasemin':'',gorusmeZamani:rnd?zamanYaz(rnd.zaman):''};
+   soru:r.iz.length,...Object.fromEntries(Array.from({length:10},(_,i)=>['c'+(i+1),c[i]||''])),kaynak:kaynak()+', sürüm: mor',gorusmeci:rnd?KISI[rnd.kim]?.ad||'':k&&!tk?'Dilara':'',gorusmeZamani:rnd?zamanYaz(rnd.zaman):''};
 }
 function yolla(olay,r){if(!AYAR.webhook||AYAR.onizleme)return;try{fetch(AYAR.webhook,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({olay,...paket(r,kisi,olay)})}).catch(()=>{})}catch{}}
 
@@ -508,7 +508,6 @@ async function gonder(e){
 }
 /* ---- Dilara ve Mehmet: kendi yüz hatlarına göre çizilmiş animasyonlu avatarlar ---- */
 function avatar(kim){
-  if(kim=='yasemin')return yaseminCiz();
   const d=kim=='dilara',ten=d?'#ecb48e':'#e2ab85',golge=d?'#cf8b66':'#c0845d',sac=d?'#1e1516':'#241914',kol=d?'#cfe8df':'#5e4336',man=d?'#a5cfc2':'#443026',y0=d?181:187,L=d?167:164,R=d?233:236;
   const goz=x=>`<g class="goz"><ellipse cx="${x}" cy="${y0}" rx="14" ry="${d?13:12}" fill="#fff"/><circle class="iris" cx="${x}" cy="${y0+1}" r="8.500" fill="#4a2b1b"/><circle class="iris" cx="${x}" cy="${y0+1}" r="4.500" fill="#120b08"/><circle class="iris" cx="${x+3}" cy="${y0-3}" r="2.800" fill="#fff"/><path d="M${x-16} ${y0-3}Q${x} ${y0-(d?19:16)} ${x+16} ${y0-3}" fill="none" stroke="${sac}" stroke-width="${d?5:3.5}" stroke-linecap="round"/>${d?`<path d="M${x<200?x-15:x+15} ${y0-4}l${x<200?-7:7} -6" stroke="${sac}" stroke-width="4" stroke-linecap="round"/>`:''}</g>`;
   const cam=x=>d?`<path transform="translate(${x} 182)" d="M-19 -23L18 -23Q24 -22 27 -14L29 2Q28 10 21 18Q14 26 2 26L-3 26Q-15 26 -21 18Q-28 10 -29 2L-27 -14Q-24 -22 -19 -23Z" fill="#17402c" fill-opacity=".34" stroke="#c79a3e" stroke-width="4"/><path d="M${x-15} 199L${x+3} 165" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>`
@@ -542,25 +541,6 @@ function avatar(kim){
    <g class="kas"><path d="${d?'M143 151Q164 136 189 149M211 149Q236 136 257 151':'M138 158Q160 148 186 156M214 156Q240 148 262 158'}" fill="none" stroke="${sac}" stroke-width="${d?8:9}" stroke-linecap="round"/></g>${gozluk}${agiz}${on}</g></g>${el}</svg>`;
 }
 const elCiz=(kumas,man,ten,golge)=>`<g class="kol"><g transform="translate(-26 0)"><path d="M306 446C318 402 326 366 330 330L372 334C376 372 382 408 392 446Z" fill="${kumas}"/><path d="M328 336L332 318L372 320L374 340Z" fill="${man}"/><g fill="${ten}"><path d="M330 322C322 296 324 276 334 266L374 266C384 280 382 300 374 324Z"/><rect x="329" y="222" width="13" height="56" rx="6.500" transform="rotate(-8 335 278)"/><rect x="342" y="212" width="13" height="64" rx="6.500" transform="rotate(-2 348 276)"/><rect x="355" y="215" width="13" height="62" rx="6.500" transform="rotate(5 361 277)"/><rect x="367" y="228" width="12" height="52" rx="6" transform="rotate(14 373 280)"/><path d="M332 304C318 298 306 286 301 272C298 262 310 258 315 266C321 277 330 283 340 286Z"/></g><path d="M340 292Q354 302 368 292" fill="none" stroke="${golge}" stroke-width="3.500" stroke-linecap="round"/></g></g>`;
-/* Yasemin: arama ekibi, kulaklıklı */
-function yaseminCiz(){
-  const ten='#f2c4a0',golge='#d99b74',sac='#7b3f20',acik='#a55d33',kum='#6a4bd8',man='#4f34b3';
-  const goz=x=>`<g class="goz"><ellipse cx="${x}" cy="182" rx="15" ry="15" fill="#fff"/><circle class="iris" cx="${x}" cy="183" r="9.500" fill="#4f7a4a"/><circle class="iris" cx="${x}" cy="183" r="5" fill="#120b08"/><circle class="iris" cx="${x+3.5}" cy="179" r="3" fill="#fff"/><path d="M${x-17} 178Q${x} 160 ${x+17} 178" fill="none" stroke="#3a1f12" stroke-width="5" stroke-linecap="round"/><path d="M${x<200?x-16:x+16} 177l${x<200?-7:7} -6" stroke="#3a1f12" stroke-width="4" stroke-linecap="round"/></g>`;
-  return `<svg class="av" viewBox="0 0 400 440" role="img" aria-label="Yasemin çizim avatarı"><g class="govde"><g class="bas0">
-   <path d="M98 206C82 96 140 42 202 44C266 46 320 98 302 206C312 226 316 250 306 274C300 292 280 298 264 290C250 300 236 296 230 286L170 286C162 298 148 300 136 290C118 298 100 290 94 272C86 248 90 226 98 206Z" fill="${sac}"/><path d="M104 214C96 240 98 262 112 276M296 214C304 240 302 262 288 276M126 236C120 256 124 270 134 280M274 236C280 256 276 270 266 280" fill="none" stroke="${acik}" stroke-width="6" stroke-linecap="round"/></g>
-   <path d="M168 246L168 322C168 342 232 342 232 322L232 246Z" fill="${golge}"/><path d="M146 326Q200 300 254 326L240 366Q200 402 160 366Z" fill="${ten}"/>
-   <path d="M24 440C28 368 76 338 148 324Q160 372 200 378Q240 372 252 324C324 338 372 368 376 440Z" fill="${kum}"/><path d="M148 324Q158 384 200 390Q242 384 252 324" fill="none" stroke="${man}" stroke-width="9" stroke-linecap="round"/><path d="M168 340Q200 362 232 340" fill="none" stroke="#e9b84a" stroke-width="3"/><circle cx="200" cy="354" r="6" fill="#e9b84a"/>
-   <g class="bas0"><ellipse cx="123" cy="192" rx="12" ry="18" fill="${ten}"/><ellipse cx="277" cy="192" rx="12" ry="18" fill="${ten}"/>
-   <path d="M124 172C124 104 158 84 200 84C242 84 276 104 276 172C276 238 242 284 200 284C158 284 124 238 124 172Z" fill="${ten}"/>
-   <ellipse cx="148" cy="218" rx="15" ry="9" fill="#ef8b7a" opacity=".5"/><ellipse cx="252" cy="218" rx="15" ry="9" fill="#ef8b7a" opacity=".5"/>
-   <g fill="#d99b74"><circle cx="184" cy="206" r="1.800"/><circle cx="178" cy="212" r="1.800"/><circle cx="217" cy="206" r="1.800"/><circle cx="223" cy="212" r="1.800"/></g>
-   ${goz(168)}${goz(232)}<g class="kas"><path d="M149 152Q167 141 186 150M214 150Q233 141 251 152" fill="none" stroke="#5a2d17" stroke-width="6" stroke-linecap="round"/></g>
-   <path d="M201 190Q209 206 203 211Q198 214 192 211" fill="none" stroke="${golge}" stroke-width="4.500" stroke-linecap="round"/>
-   <g class="gul"><path d="M170 231Q200 240 230 231Q222 259 200 259Q178 259 170 231Z" fill="#7a1f33"/><path d="M175 234Q200 242 225 234L222 242Q200 248 178 242Z" fill="#fff"/><path d="M170 231Q200 240 230 231Q222 259 200 259Q178 259 170 231Z" fill="none" stroke="#d0566f" stroke-width="5" stroke-linejoin="round"/></g>
-   <g class="k1"><ellipse cx="200" cy="243" rx="15" ry="12" fill="#6d1b2b" stroke="#d0566f" stroke-width="5"/><ellipse cx="200" cy="250" rx="8" ry="4" fill="#e0707c"/></g><g class="k2"><path d="M178 239Q200 233 222 239Q200 252 178 239Z" fill="#6d1b2b" stroke="#d0566f" stroke-width="5" stroke-linejoin="round"/></g>
-   <path d="M120 176C112 108 146 66 202 66C258 66 290 108 280 176C274 152 262 138 248 130C232 142 212 144 196 134C176 148 154 146 142 138C132 146 124 158 120 176Z" fill="${sac}"/><path d="M196 134C200 112 194 96 180 82M248 130C246 112 236 98 222 88M142 138C142 118 148 104 160 92" fill="none" stroke="${acik}" stroke-width="5" stroke-linecap="round"/>
-   <path d="M116 186C102 82 152 40 202 40C252 40 298 82 284 186" fill="none" stroke="#1b1640" stroke-width="11" stroke-linecap="round"/><rect x="101" y="166" width="26" height="50" rx="12" fill="#1b1640"/><rect x="273" y="166" width="26" height="50" rx="12" fill="#1b1640"/><rect x="107" y="176" width="9" height="30" rx="4.500" fill="#2ee6a8"/><rect x="284" y="176" width="9" height="30" rx="4.500" fill="#2ee6a8"/><path d="M112 214C112 250 134 266 158 264" fill="none" stroke="#1b1640" stroke-width="6" stroke-linecap="round"/><rect x="152" y="257" width="22" height="14" rx="7" fill="#1b1640"/></g></g>${elCiz(kum,man,ten,golge)}</svg>`;
-}
 
 /* ---- Randevu sonrası: görüşmeden sonra kişinin elinde ne olacak ---- */
 const ELDE={
@@ -598,7 +578,6 @@ bagimlilik:[['Kendi sitende hangi ürünle başlayacağını bileceksin.','Trend
 olcek:[['Büyümenin nerede durduğunu bileceksin.','Yeni kreatif, ürün ya da pazardan önce hangisinin geldiği belli olacak.','Önümüzdeki ay atacağın ilk adımı bileceksin.'],'Son 90 günün ciro ve reklam harcamasını not al.']};
 const DURUM={sifir:'Sıfırdan başlıyorsun, o yüzden temelden gideceğiz.',site:'Kendi siteni zaten döndürüyorsun, doğrudan rakamlarına bakacağız.',ty:"Trendyol'da satışın var, üzerine ne koyacağımıza bakacağız."};
 const KISI={dilara:{ad:'Dilara',selam:x=>`Merhaba${x}, ben Dilara. Görüşmeye cevaplarını okuyarak geleceğim.`,son:'Gelmeden önce: '},mehmet:{ad:'Mehmet',selam:x=>`Selam${x}, ben Mehmet. Görüşmede karşında ben olacağım, cevapların da önümde olacak.`,son:'Senden tek ricam: '}};
-KISI.yasemin={ad:'Yasemin'};
 const kimMi=t=>/mehmet/i.test(t||'')?'mehmet':/dilara/i.test(t||'')?'dilara':'';
 function zamanYaz(z){const m=String(z||'').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);if(!m)return'';return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+', '+m[4]+':'+m[5]}
 const ilkAd=t=>{const n=String(t||'').trim().split(/\s+/)[0];return n?n[0].toLocaleUpperCase('tr-TR')+n.slice(1):''};
@@ -640,13 +619,13 @@ function eslesCiz(el,{r,ad}){
     <div class="cta"><button type="button" class="dgm" data-takvim>Ücretsiz 25 dakikalık görüşme planla</button></div>${AYAR.onizleme?`<small id="durum" role="status">${esc(durum)}</small>`:''}</div></div></div>`;
   anlat(el);
 }
-/* bütçesi takvim sınırının altında kalanlar: Yasemin arar */
+/* bütçesi takvim sınırının altında kalanlar: Dilara arar ya da WhatsApp'tan yazar */
 function aramaCiz(el,{r,ad,tel,wa}){
   const x=ad?' '+ilkAd(ad):'',e=TEL[r.b+'.'+r.bir]||TEL[r.bir],t=String(tel||'').trim();
   el.innerHTML=`<div class="gor"><div class="kap"><div class="tamam"><b>Darboğazın: ${esc(DB[r.bir].ad)}</b><span>Bilgilerin bize ulaştı</span></div>
-   ${sahneH('yasemin')}
-   <div class="bilgi"><p class="kim">${wa?'Sana yazacak kişi:':'Seni arayacak kişi:'}</p><h1 tabindex="-1">Yasemin</h1><div class="balon">
-    <p data-s>${esc(`Merhaba${x}, ben Yasemin. ${wa?`Sana ${t} numarasından WhatsApp’tan yazacağım.`:`Seni ${t} numarasından arayacağım.`} Cevapların önümde olacak.`)}</p><p data-s>${esc(r.kok)} ${esc(baslangic(r))}</p>
+   ${sahneH('dilara')}
+   <div class="bilgi"><p class="kim">${wa?'Sana yazacak kişi:':'Seni arayacak kişi:'}</p><h1 tabindex="-1">Dilara</h1><div class="balon">
+    <p data-s>${esc(`Merhaba${x}, ben Dilara. ${wa?`Sana ${t} numarasından WhatsApp’tan yazacağım.`:`Seni ${t} numarasından arayacağım.`} Cevapların önümde olacak.`)}</p><p data-s>${esc(r.kok)} ${esc(baslangic(r))}</p>
     <h2 data-s>Bu görüşmeden sonra</h2><ul>${e[0].map(s=>`<li data-s><span>${esc(s)}</span></li>`).join('')}</ul><p class="hz" data-s>Ben ${wa?'yazmadan':'aramadan'} önce: ${esc(e[1])}</p></div>
     ${AYAR.onizleme?`<small id="durum" role="status">${esc(durum)}</small>`:''}<button type="button" class="duz" data-tekrar>Baştan anlat</button></div>
    <ul class="nots"><li>${TEL_IKON}<span>${wa?'Seni aramayacağız, WhatsApp’tan yazışarak ilerleyeceğiz. Mesaj tanımadığın bir numaradan gelebilir.':'Görüşme telefonla yapılacak, kurulum ya da link gerekmiyor. Telefonunu yakınında tut, tanımadığın bir numaradan arayabiliriz.'}</span></li>
