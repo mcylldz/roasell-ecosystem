@@ -1,4 +1,4 @@
-// /.netlify/functions/kontenjan → { kalan: <sayı|null>, bitis: <ISO> }
+// /.netlify/functions/kontenjan → { kalan: <sayı|null>, dolu: <true|false>, bitis: <ISO> }
 // "Roasell Analiz Görüşmesi" için önümüzdeki 7 gündeki boş Calendly saatlerini sayar.
 // Anahtar Netlify ortam değişkeninde (CALENDLY_TOKEN, gizli); sayfaya yalnızca sayı döner.
 const API = 'https://api.calendly.com';
@@ -45,9 +45,19 @@ export default async () => {
     const bit = new Date(bas.getTime() + 7 * 24 * 3600 * 1000 - 60 * 1000);
     const q = '/event_type_available_times?event_type=' + encodeURIComponent(etkinlikUri) +
       '&start_time=' + bas.toISOString() + '&end_time=' + bit.toISOString();
-    const at = await cal(q, token);
-    const kalan = (at.collection || []).filter((s) => !s.status || s.status === 'available').length;
-    const govde = { kalan, bitis: bit.toISOString() };
+    const bos = (r) => (r.collection || []).filter((s) => !s.status || s.status === 'available');
+    const kalan = bos(await cal(q, token)).length;
+    // dolu: takvimde hiç boş saat yok mu? İlk 7 gün boşsa sonraki haftalara da bakılır (en çok 8 hafta).
+    // Sayfalar "WhatsApp'tan ulaş" butonunu yalnız dolu === true iken gösterir; hata olursa dolu null kalır.
+    let dolu = kalan === 0;
+    for (let h = 1; dolu && h < 8; h++) {
+      const b2 = new Date(bas.getTime() + h * 7 * 24 * 3600 * 1000);
+      const e2 = new Date(b2.getTime() + 7 * 24 * 3600 * 1000 - 60 * 1000);
+      const q2 = '/event_type_available_times?event_type=' + encodeURIComponent(etkinlikUri) +
+        '&start_time=' + b2.toISOString() + '&end_time=' + e2.toISOString();
+      if (bos(await cal(q2, token)).length) dolu = false;
+    }
+    const govde = { kalan, dolu, bitis: bit.toISOString() };
     onbellek = { t: Date.now(), govde };
     return cevap(govde);
   } catch (e) {

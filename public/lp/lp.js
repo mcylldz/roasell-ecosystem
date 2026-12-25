@@ -11,6 +11,13 @@
   var YM_ID = 109599095;
   var BUDGETS = ['0 – 1.000 $', '1.001 – 1.500 $', '1.501 – 2.500 $', '2.501 – 3.500 $', '3.500 $ +'];  // 19 Ara 2026: ilk teste (12 Ara) geri dönüldü (arada 18 Ara: 0 – 500 / 501 – 1.500, 19 Ara: altı aralık)
   var CAL_BASE = 'https://calendly.com/roasell/roasell-analiz-gorusmesi';
+  // Takvim tamamen doluysa (kontenjan fonksiyonu dolu: true) takvim adımında WhatsApp butonu çıkar.
+  // Telefonda wa.me uygulamayı açar, bilgisayarda WhatsApp Web açılır; sohbete "Merhaba" yazılı gelir.
+  var WA_TEL = '902166068078', WA_METIN = 'Merhaba';
+  var mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  var WA_URL = mobil
+    ? 'https://wa.me/' + WA_TEL + '?text=' + encodeURIComponent(WA_METIN)
+    : 'https://web.whatsapp.com/send?phone=' + WA_TEL + '&text=' + encodeURIComponent(WA_METIN);
 
   var qs = new URLSearchParams(location.search);
   var utm = {};
@@ -106,6 +113,34 @@
     showT(tdata[0].id);
   }
 
+  /* Takvim doluluğu: sayfa açılınca bir kez sorulur (CDN önbellekli). ?takvim=dolu yalnız görünümü denemek içindir. */
+  var doluSoz = qs.get('takvim') === 'dolu'
+    ? Promise.resolve(true)
+    : fetch('/.netlify/functions/kontenjan').then(function (r) { return r.json(); })
+        .then(function (d) { return d && d.dolu === true; }).catch(function () { return false; });
+  var waGoster = function (cal) {
+    doluSoz.then(function (dolu) {
+      if (!dolu || cal.querySelector('.lp-wa')) return;
+      if (!document.getElementById('lp-wa-css')) {
+        var st = document.createElement('style');
+        st.id = 'lp-wa-css';
+        st.textContent = '.lp-wa{margin:0 0 16px;padding:16px;border-radius:12px;background:#e9f9ef;border:1px solid #b5e8c8;color:#123524;font-size:15px;line-height:1.5}' +
+          '.lp-wa p{margin:0 0 12px}.lp-wa a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 20px;border-radius:10px;background:#25D366;color:#0b2e1a;font-weight:700;font-size:17px;text-decoration:none}' +
+          '.lp-wa a:hover{background:#1fbe5b}.lp-wa a:focus-visible{outline:3px solid #0b2e1a;outline-offset:3px}.lp-wa svg{width:22px;height:22px;flex:none}';
+        document.head.appendChild(st);
+      }
+      var box = document.createElement('div');
+      box.className = 'lp-wa';
+      box.innerHTML = '<p><b>Görüşme saatlerinin hepsi şu an dolu.</b> Bize WhatsApp\u2019tan yazabilirsin.</p>' +
+        '<a target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp\u2019tan Ulaş</a>';
+      var a = box.querySelector('a');
+      a.href = WA_URL;
+      a.addEventListener('click', function () { goal('lp_whatsapp'); goal(PAGE + '_whatsapp'); fb('Contact', { content_name: PAGE }); });
+      var mount = cal.querySelector('.lp-cal-mount');
+      cal.insertBefore(box, mount);
+    });
+  };
+
   /* Form */
   var phoneOk = function (v) { return v.replace(/\D/g, '').length >= 10; };
   var pendingDrop = null, booked = false, dropSent = false;
@@ -182,6 +217,7 @@
         pendingDrop = Object.assign({}, lead, { status: 'takvim açıldı, randevu almadı' });
         var cal = card.querySelector('.lp-cal');
         cal.hidden = false;
+        waGoster(cal);
         var mount = cal.querySelector('.lp-cal-mount');
         var url = calUrl(name);
         var tries = 0;
